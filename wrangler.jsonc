@@ -1,15 +1,25 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pivot-collective",
+  "main": "src/index.js",
   // Keep in step with the pinned wrangler: 4.124.0's runtime supports dates
   // up to 2026-08-22. Bump both together.
   "compatibility_date": "2026-08-22",
-  // Only public/ is uploaded. Deploying the repo root would publish
-  // .dev.vars (S3 credentials), wrangler.jsonc and node_modules.
-  "pages_build_output_dir": "public",
-  // Secrets live in the Pages project, not here. See AGENTS.md.
+  "assets": {
+    // Only public/ is uploaded. Pointing this at "." would publish
+    // .dev.vars (S3 credentials), wrangler.jsonc and node_modules.
+    "directory": "./public",
+    // The Worker delegates non-API routes back to the asset router, which
+    // needs this binding, and serves public/404.html for unknown paths.
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  // Secrets live in the Worker, not here. See AGENTS.md.
   // Locally they come from .dev.vars (gitignored).
   "vars": {
     "S3_PREFIX": "shows/"
+  },
+  "observability": {
+    "enabled": true
   }
 }

@@ -1,29 +1,38 @@
 # Pivot Collective — project notes
 
-Static site (hand-written HTML/CSS/JS, no framework, no build step) deployed on
-Cloudflare Pages, plus one Pages Function that serves a photo gallery from an
-S3-compatible bucket.
+Static site (hand-written HTML/CSS/JS, no framework, no build step) deployed as a
+**Cloudflare Worker with static assets**, plus one API route that serves a photo
+gallery from an S3-compatible bucket.
+
+This was originally a Pages project. It moved to Workers because Pages is
+effectively legacy (new features land on Workers) and because the GitHub CI
+integration runs `npx wrangler deploy`, which is the Workers command and errors
+out against a Pages config.
 
 ## Layout
 
-| Path                        | What it is                                                  |
-| --------------------------- | ----------------------------------------------------------- |
-| `public/`                   | **Everything that gets deployed.** Nothing else is uploaded. |
-| `public/index.html`         | The whole home page: inline CSS, inline JS, inline SVG.      |
-| `public/gallery.html`       | Served at `/gallery`. Fetches `/api/gallery` and renders it. |
-| `public/404.html`           | Custom not-found page.                                      |
-| `public/fonts/`             | Self-hosted woff2 (Source Sans 3, Gelasio — both OFL).       |
-| `functions/api/gallery.js`  | Pages Function: lists the bucket, groups by show, caches.    |
-| `og-image.svg`              | Source for `public/og-image.png`; see "Regenerating".        |
+| Path                    | What it is                                                   |
+| ----------------------- | ------------------------------------------------------------ |
+| `public/`               | **Everything that gets deployed.** Nothing else is uploaded.  |
+| `public/index.html`     | The whole home page: inline CSS, inline JS, inline SVG.       |
+| `public/gallery.html`   | Served at `/gallery`. Fetches `/api/gallery` and renders it.  |
+| `public/404.html`       | Custom not-found page, via `assets.not_found_handling`.       |
+| `public/fonts/`         | Self-hosted woff2 (Source Sans 3, Gelasio — both OFL).        |
+| `src/index.js`          | Worker entry: owns `/api/gallery`, delegates the rest.        |
+| `src/gallery.js`        | Lists the bucket, groups by show, caches at the edge.         |
+| `test/`                 | `node --test` suite for `src/gallery.js`. No dependencies.    |
+| `og-image.svg`          | Source for `public/og-image.png`; see "Regenerating".         |
 
-`functions/` lives at the repo root, *outside* `public/` — Pages discovers it
-relative to the project root, not the output directory.
+**Routing.** Static assets are matched first; anything unmatched runs the Worker.
+`src/index.js` handles `/api/gallery` and hands everything else back to
+`env.ASSETS.fetch(request)`, which is what makes `not_found_handling: "404-page"`
+serve the styled 404 instead of a bare one.
 
-**Do not set `pages_build_output_dir` back to `"."`.** Deploying the repo root
-publishes `.dev.vars` (your S3 secret key), `wrangler.jsonc`, `package.json` and
-`node_modules` as static assets. Verified: with output dir `.`, `curl
-localhost:8788/.dev.vars` returns 200. Anything not meant to be world-readable
-must stay out of `public/`.
+**Keep `assets.directory` pointed at `./public`.** Pointing it at `"."` would
+publish `.dev.vars` (your S3 secret key), `wrangler.jsonc`, `package.json` and
+`node_modules` as static assets — verified: with the directory set to `.`,
+`curl localhost:8788/.dev.vars` returned 200 with the secret in the body.
+Anything not meant to be world-readable must stay out of `public/`.
 
 There is deliberately no bundler. Keep the site to one HTML request per page.
 
@@ -32,73 +41,84 @@ There is deliberately no bundler. Keep the site to one HTML request per page.
 ```sh
 npm install
 cp .dev.vars.example .dev.vars     # then fill in the S3 values
-npm run dev                        # wrangler pages dev on http://127.0.0.1:8788
-npm run deploy                     # wrangler pages deploy
+npm run dev                        # wrangler dev on http://127.0.0.1:8788
+npm test                           # node --test (31 assertions, no deps)
+npm run deploy                     # wrangler deploy
 ```
 
-Both read `pages_build_output_dir` from `wrangler.jsonc`, so pass no directory
-argument — `wrangler pages deploy .` would defeat the split above.
+`npm test` runs `node --test` with **no path argument** on purpose — passing
+`test/` makes Node try to resolve it as a module and fail.
 
 `wrangler` is pinned deliberately. `compatibility_date` in `wrangler.jsonc` must
 not exceed what the pinned wrangler's runtime supports (4.124.0 → 2026-08-22);
-bump the two together or `pages dev` refuses to boot.
+bump the two together or `wrangler dev` refuses to boot.
 
-Note: `~/.npmrc` enforces a minimum package release age, so brand-new versions
-of `wrangler` will fail to install. Pick a release older than that window rather
+### npm registry — read this before touching the lockfile
+
+`~/.npmrc` on the dev machine points at a private Artifactory registry, which
+bakes that host into `package-lock.json`'s `resolved` URLs. Cloudflare's build
+box cannot reach it and `npm clean-install` dies with `ENOTFOUND
+artifacts.is.adyen.com`.
+
+The repo-level `.npmrc` pins `registry=https://registry.npmjs.org/` to keep the
+lockfile portable. If you ever regenerate the lockfile, confirm it stayed clean:
+
+```sh
+grep -c 'registry.npmjs.org' package-lock.json   # should be all of them
+grep -c 'artifacts\.'        package-lock.json   # must be 0
+```
+
+That `.npmrc` overrides *only* the registry. The user-level security settings
+(`min-release-age`, `ignore-scripts`) still apply, which is also why brand-new
+`wrangler` releases fail to install — pick one older than that window rather
 than relaxing the policy.
 
 ## Deploying
 
-One-time setup:
+Git integration (what is set up): pushing to `main` on
+`pranavjoy/pivot-website` triggers a build that runs `npm clean-install` then
+`npx wrangler deploy`. No build command is needed — there is nothing to compile.
+
+Manual deploy from a laptop:
 
 ```sh
 npx wrangler login
-npx wrangler pages project create pivot-collective --production-branch main
+npm install          # src/ imports aws4fetch
+npx wrangler deploy  # takes assets.directory from wrangler.jsonc
 ```
 
-Then, for every deploy:
+Check what would be uploaded without shipping it:
 
 ```sh
-npm install                                   # functions/ imports aws4fetch
-npx wrangler pages deploy --project-name pivot-collective
+npx wrangler deploy --dry-run   # should read 17 files from public/
 ```
 
-Pass no directory — `pages_build_output_dir` already points at `public/`.
-Preview deploys go to a branch: `... --branch preview`.
-
-Choosing Direct Upload vs Git integration is a **one-way door**: a Direct
-Upload project cannot be converted to Git integration later, you have to
-recreate the project. (The reverse is fine — a Git-integrated project can still
-take manual `wrangler pages deploy` runs.) If you want pushes to
-`pranavjoy/pivot-website` to deploy automatically, create the project from the
-dashboard with Git integration instead, and set:
-
-- Build command: *(empty)* — Pages runs `npm install` itself when it sees
-  `package.json`, which is all `functions/` needs
-- Build output directory: `public`
-
-Secrets are per-project and are **not** set by deploying; see below.
+Secrets are **not** set by deploying; see below.
 
 ## Gallery configuration
 
-Set these as Pages project secrets (Settings → Environment variables), and in
-`.dev.vars` locally:
+These are Worker secrets, set once per environment, and mirrored in `.dev.vars`
+locally:
 
 ```sh
-P=pivot-collective
-npx wrangler pages secret put S3_ENDPOINT          --project-name $P  # https://<host>, no bucket in the path
-npx wrangler pages secret put S3_REGION            --project-name $P  # "auto" is fine for R2
-npx wrangler pages secret put S3_BUCKET            --project-name $P
-npx wrangler pages secret put S3_ACCESS_KEY_ID     --project-name $P
-npx wrangler pages secret put S3_SECRET_ACCESS_KEY --project-name $P
-npx wrangler pages secret put PUBLIC_BASE_URL      --project-name $P  # CDN/custom domain
-npx wrangler pages secret list --project-name $P
+npx wrangler secret put S3_ENDPOINT          # https://<host>, no bucket in the path
+npx wrangler secret put S3_REGION            # "auto" is fine for R2
+npx wrangler secret put S3_BUCKET
+npx wrangler secret put S3_ACCESS_KEY_ID
+npx wrangler secret put S3_SECRET_ACCESS_KEY
+npx wrangler secret put PUBLIC_BASE_URL      # CDN/custom domain in front of the bucket
+npx wrangler secret list
 ```
 
 Each prompts for the value on stdin, so nothing lands in your shell history.
-Secrets apply to the production environment by default; preview deployments
-need them set again with `--env preview`, or `/api/gallery` returns
-`{"error": "gallery is not configured: missing …"}`.
+The Worker name comes from `wrangler.jsonc`, so no `--name` flag is needed. If
+any are missing, `/api/gallery` returns
+`{"error": "gallery is not configured: missing …"}` with a 500 rather than a
+silently empty gallery.
+
+The listing credential only ever calls `ListObjectsV2`, never `GetObject` —
+browsers fetch images straight from `PUBLIC_BASE_URL`. Scope the key to
+**list-only** on this one bucket.
 
 `S3_PREFIX` (default `shows/`) is a plain var in `wrangler.jsonc`.
 
@@ -169,19 +189,20 @@ failures return 502, both as `{"error": "…"}` — never a silent empty gallery
 ## Verifying changes
 
 ```sh
-node /tmp/e2e.mjs      # if kept: CDP-driven assertions, see below
+npm test               # 31 assertions over src/gallery.js
 ```
 
-There is no test runner checked in. What was used during the gallery work, worth
-recreating if you touch this again:
+`src/gallery.js` is written to be testable without a runtime: `listAll` takes a
+client with a `.fetch()` method, so pagination and upstream errors stub easily,
+and `handleGallery` works by stubbing `globalThis.caches` and `globalThis.fetch`
+(see `test/gallery.test.mjs`).
 
-- Unit-test the pure exports of `functions/api/gallery.js` (`parseListing`,
-  `titleFromSlug`, `groupByShow`, `listAll`) directly with `node` — `listAll`
-  takes a client with a `.fetch()`, so pagination and error handling stub easily.
-- `onRequestGet` is testable by stubbing `globalThis.caches` and
-  `globalThis.fetch`.
-- For browser checks, drive headless Chrome over CDP (Node 24 has a built-in
-  `WebSocket`, so no dependencies needed).
+For browser-level checks there is no committed harness. Drive headless Chrome
+over CDP — Node 24 has a built-in `WebSocket`, so this needs no dependencies.
+What was worth asserting: reveal classes actually applied, faded sections still
+above 0.55 opacity, anchors clearing the fixed nav, lightbox keyboard paging and
+focus restore, filter/history round-trips, and the collapsed-vs-expanded tile
+counts.
 
 **Careful with headless screenshots on macOS:** Chrome clamps its window to a
 500px minimum width, so `--window-size=390,844` renders at 500 CSS px and then

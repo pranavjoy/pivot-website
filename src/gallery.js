@@ -88,6 +88,9 @@ export function groupByShow(objects, { prefix, publicBase }) {
 
     const slug = rel.slice(0, slash);
     const file = rel.slice(slash + 1);
+    // `_`/`.` prefixes opt a folder or file out, so `shows/_originals/` is a
+    // safe place to keep raws without them showing up as a show.
+    if (slug.startsWith('_') || slug.startsWith('.')) continue;
     if (!file || file.startsWith('_') || file.startsWith('.')) continue;
     if (file.includes('/')) continue;              // no nested subfolders
 
@@ -148,7 +151,7 @@ export async function listAll(client, { endpoint, bucket, prefix }) {
   return objects;   // hit the page ceiling; serve what we have rather than erroring
 }
 
-export async function onRequestGet({ request, env, waitUntil }) {
+export async function handleGallery({ request, env, waitUntil }) {
   const missing = REQUIRED.filter(k => !env[k]);
   if (missing.length) {
     return json({ error: `gallery is not configured: missing ${missing.join(', ')}` }, 500, 'no-store');
