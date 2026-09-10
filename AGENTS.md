@@ -6,14 +6,24 @@ S3-compatible bucket.
 
 ## Layout
 
-| Path                      | What it is                                                    |
-| ------------------------- | ------------------------------------------------------------- |
-| `index.html`              | The whole home page: inline CSS, inline JS, inline SVG.        |
-| `gallery.html`            | Served at `/gallery`. Fetches `/api/gallery` and renders it.   |
-| `functions/api/gallery.js`| Pages Function: lists the bucket, groups by show, caches.      |
-| `404.html`                | Custom not-found page.                                        |
-| `fonts/`                  | Self-hosted woff2 (Source Sans 3, Gelasio — both OFL).         |
-| `og-image.svg` → `.png`   | Social preview. The SVG is the source; see "Regenerating".     |
+| Path                        | What it is                                                  |
+| --------------------------- | ----------------------------------------------------------- |
+| `public/`                   | **Everything that gets deployed.** Nothing else is uploaded. |
+| `public/index.html`         | The whole home page: inline CSS, inline JS, inline SVG.      |
+| `public/gallery.html`       | Served at `/gallery`. Fetches `/api/gallery` and renders it. |
+| `public/404.html`           | Custom not-found page.                                      |
+| `public/fonts/`             | Self-hosted woff2 (Source Sans 3, Gelasio — both OFL).       |
+| `functions/api/gallery.js`  | Pages Function: lists the bucket, groups by show, caches.    |
+| `og-image.svg`              | Source for `public/og-image.png`; see "Regenerating".        |
+
+`functions/` lives at the repo root, *outside* `public/` — Pages discovers it
+relative to the project root, not the output directory.
+
+**Do not set `pages_build_output_dir` back to `"."`.** Deploying the repo root
+publishes `.dev.vars` (your S3 secret key), `wrangler.jsonc`, `package.json` and
+`node_modules` as static assets. Verified: with output dir `.`, `curl
+localhost:8788/.dev.vars` returns 200. Anything not meant to be world-readable
+must stay out of `public/`.
 
 There is deliberately no bundler. Keep the site to one HTML request per page.
 
@@ -23,8 +33,11 @@ There is deliberately no bundler. Keep the site to one HTML request per page.
 npm install
 cp .dev.vars.example .dev.vars     # then fill in the S3 values
 npm run dev                        # wrangler pages dev on http://127.0.0.1:8788
-npm run deploy                     # wrangler pages deploy .
+npm run deploy                     # wrangler pages deploy
 ```
+
+Both read `pages_build_output_dir` from `wrangler.jsonc`, so pass no directory
+argument — `wrangler pages deploy .` would defeat the split above.
 
 `wrangler` is pinned deliberately. `compatibility_date` in `wrangler.jsonc` must
 not exceed what the pinned wrangler's runtime supports (4.124.0 → 2026-08-22);
@@ -147,7 +160,8 @@ via a very tall window produce a giant hero and nothing else. Scroll instead.
 ```sh
 CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 "$CH" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-      --window-size=1200,630 --screenshot=og-image.png "file://$PWD/og-image.svg"
+      --window-size=1200,630 --screenshot=public/og-image.png \
+      "file://$PWD/og-image.svg"
 ```
 
 The wordmark in `og-image.svg` is positioned by hand and renders with real

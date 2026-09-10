@@ -5,8 +5,8 @@
   "type": "module",
   "description": "Pivot — Comedy, Community, Collective. Static site plus an S3-backed photo gallery.",
   "scripts": {
-    "dev": "wrangler pages dev .",
-    "deploy": "wrangler pages deploy ."
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy"
   },
   "dependencies": {
     "aws4fetch": "1.0.20"
