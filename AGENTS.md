@@ -47,19 +47,58 @@ Note: `~/.npmrc` enforces a minimum package release age, so brand-new versions
 of `wrangler` will fail to install. Pick a release older than that window rather
 than relaxing the policy.
 
+## Deploying
+
+One-time setup:
+
+```sh
+npx wrangler login
+npx wrangler pages project create pivot-collective --production-branch main
+```
+
+Then, for every deploy:
+
+```sh
+npm install                                   # functions/ imports aws4fetch
+npx wrangler pages deploy --project-name pivot-collective
+```
+
+Pass no directory — `pages_build_output_dir` already points at `public/`.
+Preview deploys go to a branch: `... --branch preview`.
+
+Choosing Direct Upload vs Git integration is a **one-way door**: a Direct
+Upload project cannot be converted to Git integration later, you have to
+recreate the project. (The reverse is fine — a Git-integrated project can still
+take manual `wrangler pages deploy` runs.) If you want pushes to
+`pranavjoy/pivot-website` to deploy automatically, create the project from the
+dashboard with Git integration instead, and set:
+
+- Build command: *(empty)* — Pages runs `npm install` itself when it sees
+  `package.json`, which is all `functions/` needs
+- Build output directory: `public`
+
+Secrets are per-project and are **not** set by deploying; see below.
+
 ## Gallery configuration
 
 Set these as Pages project secrets (Settings → Environment variables), and in
 `.dev.vars` locally:
 
 ```sh
-wrangler pages secret put S3_ENDPOINT          # https://<host>, no bucket in the path
-wrangler pages secret put S3_REGION            # "auto" is fine for R2
-wrangler pages secret put S3_BUCKET
-wrangler pages secret put S3_ACCESS_KEY_ID
-wrangler pages secret put S3_SECRET_ACCESS_KEY
-wrangler pages secret put PUBLIC_BASE_URL      # CDN/custom domain in front of the bucket
+P=pivot-collective
+npx wrangler pages secret put S3_ENDPOINT          --project-name $P  # https://<host>, no bucket in the path
+npx wrangler pages secret put S3_REGION            --project-name $P  # "auto" is fine for R2
+npx wrangler pages secret put S3_BUCKET            --project-name $P
+npx wrangler pages secret put S3_ACCESS_KEY_ID     --project-name $P
+npx wrangler pages secret put S3_SECRET_ACCESS_KEY --project-name $P
+npx wrangler pages secret put PUBLIC_BASE_URL      --project-name $P  # CDN/custom domain
+npx wrangler pages secret list --project-name $P
 ```
+
+Each prompts for the value on stdin, so nothing lands in your shell history.
+Secrets apply to the production environment by default; preview deployments
+need them set again with `--env preview`, or `/api/gallery` returns
+`{"error": "gallery is not configured: missing …"}`.
 
 `S3_PREFIX` (default `shows/`) is a plain var in `wrangler.jsonc`.
 
