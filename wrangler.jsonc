@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pivot-collective",
+  // Keep in step with the pinned wrangler: 4.124.0's runtime supports dates
+  // up to 2026-08-22. Bump both together.
+  "compatibility_date": "2026-08-22",
+  "pages_build_output_dir": ".",
+  // Secrets live in the Pages project, not here. See AGENTS.md.
+  // Locally they come from .dev.vars (gitignored).
+  "vars": {
+    "S3_PREFIX": "shows/"
+  }
+}

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photos — Pivot Collective</title>
+<meta name="description" content="Photos from Pivot shows, jams and workshops, grouped by show.">
+<link rel="canonical" href="https://pivot-collective.com/gallery">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FEFCE3">
+<link rel="preload" href="/fonts/source-sans-3-latin-200-900.woff2" as="font" type="font/woff2" crossorigin>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pivot Collective">
+<meta property="og:title" content="Photos — Pivot Collective">
+<meta property="og:description" content="Photos from Pivot shows, jams and workshops, grouped by show.">
+<meta property="og:url" content="https://pivot-collective.com/gallery">
+<meta property="og:image" content="https://pivot-collective.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Photos — Pivot Collective">
+<meta name="twitter:image" content="https://pivot-collective.com/og-image.png">
+<style>
+  @font-face{
+    font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;
+    src:url('/fonts/source-sans-3-latin-200-900.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;
+    src:url('/fonts/source-sans-3-latin-ext-200-900.woff2') format('woff2');
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  }
+  @font-face{
+    font-family:'Source Sans 3';font-style:italic;font-weight:200 900;font-display:swap;
+    src:url('/fonts/source-sans-3-latin-200-900-italic.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:'Gelasio';font-style:normal;font-weight:400 700;font-display:swap;
+    src:url('/fonts/gelasio-latin-400-700.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:'Gelasio';font-style:normal;font-weight:400 700;font-display:swap;
+    src:url('/fonts/gelasio-latin-ext-400-700.woff2') format('woff2');
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  }
+  @font-face{
+    font-family:'Gelasio';font-style:italic;font-weight:400 700;font-display:swap;
+    src:url('/fonts/gelasio-latin-400-700-italic.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+
+  :root{
+    --white:#FFFFFF;
+    --black:#231F20;
+    --pink:#FF007A;
+    --pink-ink:#C4055C;
+    --pink-deep:#D10969;
+    --ink:#231F20;
+    --cream:#FEFCE3;
+    --nav-h:58px;
+    --f1:"Palatino Linotype", Palatino, "Book Antiqua", Gelasio, Georgia, serif;
+    --f2:"Source Sans 3", "Myriad Variable Concept", "Myriad Pro", "Segoe UI", Calibri, system-ui, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--f2);color:var(--black);background:var(--cream);line-height:1.6;overflow-x:hidden;}
+  h1,h2,h3{font-family:var(--f1);font-weight:700;line-height:1.12;}
+  :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px;}
+
+  .skip{
+    position:absolute;left:14px;top:-100px;z-index:70;
+    background:var(--white);color:var(--pink-ink);font-weight:700;
+    padding:11px 18px;border-radius:999px;text-decoration:none;
+    box-shadow:0 4px 18px rgba(35,31,32,.22);transition:top .18s ease;
+  }
+  .skip:focus{top:12px;}
+
+  /* ---------- nav (matches the home page) ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;
+    background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 rgba(35,31,32,.12);
+  }
+  .nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--f1);font-size:1.3rem;font-weight:700;text-decoration:none;color:var(--black);}
+  .nav-logo svg{width:28px;height:28px;}
+  .nav-links{display:flex;gap:2px;list-style:none;}
+  .nav-links a{
+    display:block;white-space:nowrap;text-decoration:none;color:var(--black);
+    font-weight:600;font-size:.92rem;padding:7px 14px;border-radius:999px;
+    transition:color .2s, background-color .2s;
+  }
+  .nav-links a:hover{color:var(--pink-ink);}
+  .nav-links a[aria-current]{color:var(--pink-ink);background:rgba(255,0,122,.09);}
+
+  /* ---------- header ---------- */
+  header.page{padding:calc(var(--nav-h) + 46px) 0 8px;}
+  .eyebrow{
+    display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--pink-ink);margin-bottom:14px;
+  }
+  h1{font-size:clamp(2.2rem,5.5vw,3.4rem);margin-bottom:12px;}
+  .lead{font-size:1.1rem;max-width:620px;color:#4a4547;}
+
+  /* ---------- filter chips ---------- */
+  .filters{
+    position:sticky;top:var(--nav-h);z-index:40;
+    background:linear-gradient(var(--cream) 72%, rgba(254,252,227,0));
+    padding:20px 0 22px;margin-top:26px;
+  }
+  .chips{display:flex;gap:9px;flex-wrap:wrap;list-style:none;}
+  .chip{
+    font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;
+    padding:8px 17px;border:1.5px solid var(--black);border-radius:999px;
+    background:rgba(255,255,255,.7);color:var(--black);
+    transition:background-color .18s, color .18s, border-color .18s;
+  }
+  .chip:hover{background:var(--white);}
+  .chip[aria-pressed="true"]{background:var(--black);border-color:var(--black);color:var(--cream);}
+  .chip .n{opacity:.6;font-weight:500;margin-left:5px;font-variant-numeric:tabular-nums;}
+  .chip[aria-pressed="true"] .n{opacity:.75;}
+
+  /* ---------- show sections ---------- */
+  .show{padding:14px 0 54px;scroll-margin-top:calc(var(--nav-h) + 88px);}
+  .show-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px;}
+  .show-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);}
+  .show-meta{font-size:.9rem;color:#5d5854;font-weight:600;letter-spacing:.02em;}
+  .show-meta .dot{margin:0 8px;opacity:.45;}
+
+  /* Masonry via columns: cheap, reflows well, no JS layout pass. */
+  .mosaic{columns:4 250px;column-gap:14px;}
+  .mosaic figure{
+    break-inside:avoid;margin:0 0 14px;position:relative;
+    border-radius:14px;overflow:hidden;background:rgba(35,31,32,.07);
+    border:1.5px solid rgba(35,31,32,.14);
+    content-visibility:auto;contain-intrinsic-size:auto 320px;
+  }
+  .mosaic button.tile{
+    display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;
+    line-height:0;
+  }
+  .mosaic img{
+    width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover;
+    opacity:0;transition:opacity .45s ease, transform .35s ease;
+  }
+  .mosaic img.loaded{opacity:1;aspect-ratio:auto;}
+  .mosaic figure:hover img.loaded{transform:scale(1.035);}
+  .mosaic figure::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(120deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 60%);
+    background-size:250% 100%;animation:shimmer 1.5s linear infinite;
+  }
+  .mosaic figure.done::after{display:none;}
+  @keyframes shimmer{from{background-position:120% 0;}to{background-position:-120% 0;}}
+
+  .more-row{display:flex;justify-content:center;padding:6px 0 10px;}
+  .btn{
+    font:inherit;display:inline-block;text-decoration:none;font-weight:700;font-size:1rem;
+    padding:13px 26px;border-radius:999px;cursor:pointer;border:1.5px solid var(--black);
+    background:none;color:var(--black);transition:background-color .2s, color .2s, transform .15s;
+  }
+  .btn:hover{background:var(--black);color:var(--cream);transform:translateY(-2px);}
+  .btn-solid{background:var(--pink-deep);border-color:var(--pink-deep);color:var(--white);}
+  .btn-solid:hover{background:var(--pink-ink);border-color:var(--pink-ink);color:var(--white);}
+
+  /* ---------- states ---------- */
+  .state{padding:70px 0 90px;max-width:620px;}
+  .state h2{font-size:1.6rem;margin-bottom:10px;}
+  .state p{color:#4a4547;}
+  .state .btn{margin-top:22px;}
+  .skeleton{columns:4 250px;column-gap:14px;padding-top:14px;}
+  /* No JS means no fetch, so don't leave a skeleton pulsing forever. */
+  .no-js #loading, .no-js #loadingLabel{display:none;}
+  .skeleton div{
+    break-inside:avoid;margin:0 0 14px;border-radius:14px;
+    background:rgba(35,31,32,.08);animation:pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+
+  /* ---------- lightbox ---------- */
+  .lb{
+    position:fixed;inset:0;z-index:100;border:0;padding:0;margin:0;
+    max-width:100%;max-height:100%;width:100%;height:100%;
+    background:rgba(20,17,18,.94);
+    grid-template-rows:auto 1fr auto;
+  }
+  /* Must be scoped to [open], otherwise it beats the UA's display:none
+     and the viewer sits on top of the page from first paint. */
+  .lb[open]{display:grid;animation:fade .2s ease;}
+  .lb:not([open]){display:none;}
+  .lb::backdrop{background:rgba(20,17,18,.94);}
+  @keyframes fade{from{opacity:0;}to{opacity:1;}}
+  .lb-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px 18px;color:var(--white);
+  }
+  .lb-title{font-family:var(--f1);font-size:1.05rem;font-weight:700;}
+  .lb-count{font-size:.88rem;color:#d8d2cf;font-variant-numeric:tabular-nums;}
+  .lb-stage{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    min-height:0;padding:0 12px;
+  }
+  .lb-stage img{
+    max-width:100%;max-height:100%;width:auto;height:auto;
+    object-fit:contain;border-radius:6px;
+  }
+  .lb-foot{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    padding:14px 18px 22px;color:#d8d2cf;font-size:.86rem;flex-wrap:wrap;
+  }
+  .lb-foot a{color:var(--white);}
+  .icon-btn{
+    font:inherit;cursor:pointer;border:1.5px solid rgba(255,255,255,.45);
+    background:rgba(255,255,255,.1);color:var(--white);
+    width:46px;height:46px;border-radius:999px;display:grid;place-items:center;
+    font-size:1.35rem;line-height:1;transition:background-color .18s, transform .15s;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.24);}
+  .icon-btn:disabled{opacity:.32;cursor:default;}
+  .icon-btn:not(:disabled):hover{transform:scale(1.06);}
+  .lb-nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:52px;height:52px;font-size:1.6rem;
+  }
+  .lb-prev{left:10px;} .lb-next{right:10px;}
+  .lb-close{width:auto;padding:0 18px;border-radius:999px;height:40px;font-size:.9rem;font-weight:600;}
+  .lb-spinner{position:absolute;color:#d8d2cf;font-size:.9rem;}
+  .lb-spinner[hidden]{display:none;}
+
+  footer{background:var(--ink);color:#FFD1E7;padding:34px 28px 44px;text-align:center;font-size:.85rem;}
+  footer .fm{font-family:var(--f1);letter-spacing:.14em;margin-bottom:6px;color:var(--white);}
+  footer a{color:#fff;}
+
+  @media (max-width:820px){
+    .mosaic,.skeleton{columns:2 150px;column-gap:10px;}
+    .mosaic figure,.skeleton div{margin-bottom:10px;}
+    nav{gap:14px;}
+    .nav-logo{flex:0 0 auto;}
+    .nav-links{
+      /* flex-start, not flex-end: an overflowing flex-end scroll container
+         pushes its first items out of reach on the left. */
+      min-width:0;flex:1 1 auto;justify-content:flex-start;
+      overflow-x:auto;overscroll-behavior-x:contain;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;
+      margin-right:-28px;padding-right:28px;
+      -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);
+      mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);
+    }
+    .nav-links::-webkit-scrollbar{display:none;}
+    .nav-links a{padding:7px 11px;font-size:.86rem;}
+    .lb-nav{width:44px;height:44px;font-size:1.3rem;}
+  }
+  @media (max-width:520px){
+    .nav-logo span{display:none;}
+    .wrap{padding:0 18px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    html{scroll-behavior:auto;}
+    .mosaic img{opacity:1;}
+    .mosaic figure::after{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#gallery">Skip to photos</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="pivot-face"><g transform="translate(0.000000,750.000000) scale(0.100000,-0.100000)"><path d="M4450 6494 c-308 -27 -459 -54 -740 -133 -818 -231 -1650 -617 -2085
+-968 -301 -242 -418 -445 -393 -679 40 -375 432 -1197 923 -1934 180 -270 280
+-395 469 -589 604 -615 1252 -1002 1898 -1133 153 -31 505 -34 638 -4 720 158
+1159 756 1384 1886 232 1163 105 2190 -351 2834 -81 113 -288 318 -398 392
+-320 217 -669 319 -1125 328 -96 2 -195 2 -220 0z " fill="#FFC217"/></g><g transform="translate(0.000000,750.000000) scale(0.100000,-0.100000)" fill="#231F20" fill-rule="evenodd"><path d="M4450 6494 c-308 -27 -459 -54 -740 -133 -818 -231 -1650 -617 -2085
+-968 -301 -242 -418 -445 -393 -679 40 -375 432 -1197 923 -1934 180 -270 280
+-395 469 -589 604 -615 1252 -1002 1898 -1133 153 -31 505 -34 638 -4 720 158
+1159 756 1384 1886 232 1163 105 2190 -351 2834 -81 113 -288 318 -398 392
+-320 217 -669 319 -1125 328 -96 2 -195 2 -220 0z m745 -498 c306 -49 494
+-161 674 -406 447 -605 518 -1952 158 -3015 -209 -617 -495 -945 -960 -1100
+-715 -238 -1590 220 -2492 1305 -513 618 -433 854 239 705 60 -14 111 -23 114
+-21 2 3 5 34 5 70 2 84 -12 100 -109 120 -79 17 -471 184 -574 245 -148 88
+-229 192 -356 456 -42 86 -74 159 -72 161 3 2 70 14 151 26 l146 22 -95 64
+c-52 36 -94 68 -94 71 0 3 20 14 45 25 136 56 220 190 289 462 34 132 38 141
+77 176 300 272 1276 568 2099 638 69 6 145 12 170 14 103 9 490 -3 585 -18z"/><path d="M4729 5158 c-15 -58 -7 -184 15 -227 26 -49 89 -114 181 -186 109
+-85 181 -165 202 -226 16 -45 20 -49 51 -49 97 0 178 209 170 443 -5 148 -25
+200 -80 211 -63 11 -499 76 -513 76 -8 0 -19 -18 -26 -42z"/><path d="M3450 5145 c-41 -8 -128 -31 -192 -51 l-118 -38 0 -35 c0 -20 -9
+-205 -20 -411 -11 -206 -20 -378 -20 -382 0 -3 17 -17 37 -29 238 -147 732
+375 711 752 -9 171 -151 241 -398 194z"/><path d="M5203 4211 c-24 -4 -45 -9 -47 -12 -5 -4 -316 -1184 -316 -1195 0
+-10 -110 -2 -155 10 -123 33 -228 90 -555 303 -345 225 -514 272 -621 175
+l-29 -27 42 -407 42 -407 50 -12 c81 -18 272 -90 541 -202 440 -184 583 -221
+836 -222 153 0 169 2 189 20 99 89 446 766 551 1075 75 223 -13 619 -175 785
+-92 94 -226 138 -353 116z"/></g></g>
+  </defs>
+</svg>
+
+<nav>
+  <a class="nav-logo" href="/" aria-label="Pivot home">
+    <svg viewBox="0 0 780 750" aria-hidden="true"><use href="#pivot-face"/></svg>
+    <span>Pivot</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#what">What is Pivot</a></li>
+    <li><a href="/#involved">Get involved</a></li>
+    <li><a href="/#on">What's on</a></li>
+    <li><a href="/gallery" aria-current="page">Photos</a></li>
+    <li><a href="/#join">Join</a></li>
+  </ul>
+</nav>
+
+<header class="page">
+  <div class="wrap">
+    <span class="eyebrow">Photos</span>
+    <h1>Nights we already had.</h1>
+    <p class="lead">Jams, showcases and workshops, grouped by show. Everything here happened because someone in the community decided to make it.</p>
+  </div>
+</header>
+
+<div class="filters" id="filters" hidden>
+  <div class="wrap">
+    <ul class="chips" id="chips" role="group" aria-label="Filter photos by show"></ul>
+  </div>
+</div>
+
+<main id="gallery">
+  <div class="wrap">
+    <noscript>
+      <div class="state">
+        <h2>The gallery needs JavaScript.</h2>
+        <p>Photos are loaded from our storage bucket on the fly, so this page can't render without scripts. Everything else on the site works fine without them.</p>
+        <a class="btn btn-solid" href="/#join">Join the community</a>
+      </div>
+    </noscript>
+    <div id="loading" class="skeleton" aria-hidden="true">
+      <div style="height:240px"></div><div style="height:320px"></div><div style="height:200px"></div>
+      <div style="height:280px"></div><div style="height:360px"></div><div style="height:220px"></div>
+      <div style="height:300px"></div><div style="height:260px"></div>
+    </div>
+    <p id="loadingLabel" role="status" class="show-meta" style="padding-top:16px">Loading photos…</p>
+    <div id="shows"></div>
+    <div id="state" class="state" hidden></div>
+  </div>
+</main>
+
+<footer>
+  <p class="fm">Pivōt — Comedy, Community, Collective</p>
+  <p>Shot by the community · <a href="mailto:info@pivot-collective.com">info@pivot-collective.com</a> · <a href="/">pivot-collective.com</a></p>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <div class="lb-bar">
+    <div>
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-count" id="lbCount"></div>
+    </div>
+    <button class="icon-btn lb-close" id="lbClose" type="button">Close <span aria-hidden="true">✕</span></button>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button class="icon-btn lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo"><span aria-hidden="true">‹</span></button>
+    <img id="lbImg" alt="">
+    <span class="lb-spinner" id="lbSpinner" hidden>Loading…</span>
+    <button class="icon-btn lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo"><span aria-hidden="true">›</span></button>
+  </div>
+  <div class="lb-foot">
+    <span id="lbCaption"></span>
+    <a id="lbOriginal" href="#" target="_blank" rel="noopener">Open full size ↗</a>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const PAGE = 24;                       // photos rendered per show before "show all"
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  let shows = [];
+  let active = null;                     // slug, or null for "all"
+  let flat = [];                         // currently visible photos, in view order
+  let index = 0;
+
+  /* ------------------------------------------------------------- render --- */
+
+  function tile(photo, i) {
+    return `<figure>
+      <button class="tile" type="button" data-i="${i}" aria-label="Open photo ${i + 1}${photo.name ? ': ' + esc(photo.name) : ''}">
+        <img src="${esc(photo.url)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async" sizes="(max-width:820px) 50vw, 25vw">
+      </button>
+    </figure>`;
+  }
+
+  function renderShows() {
+    const visible = active ? shows.filter(s => s.slug === active) : shows;
+    flat = [];
+    const html = visible.map(show => {
+      // Every photo joins the viewer's list even when the mosaic is collapsed,
+      // so arrow-key paging covers the whole show rather than stopping at the
+      // fold. Tile indices stay valid because the offset counts full shows.
+      const start = flat.length;
+      flat.push(...show.photos.map(p => ({ ...p, show })));
+      const shown = show.expanded ? show.photos : show.photos.slice(0, PAGE);
+      const rest = show.count - shown.length;
+      return `<section class="show" id="show-${esc(show.slug)}">
+        <div class="show-head">
+          <h2>${esc(show.title)}</h2>
+          <p class="show-meta">${show.date ? esc(show.date) + '<span class="dot">·</span>' : ''}${show.count} photo${show.count === 1 ? '' : 's'}</p>
+        </div>
+        <div class="mosaic">${shown.map((p, i) => tile(p, start + i)).join('')}</div>
+        ${rest > 0 ? `<div class="more-row"><button class="btn" type="button" data-expand="${esc(show.slug)}">Show all ${show.count} photos</button></div>` : ''}
+      </section>`;
+    }).join('');
+
+    $('shows').innerHTML = html;
+    $('shows').querySelectorAll('img').forEach(img => {
+      const done = () => { img.classList.add('loaded'); img.closest('figure').classList.add('done'); };
+      if (img.complete) done(); else {
+        img.addEventListener('load', done, { once: true });
+        // A dead URL should leave a quiet gap, not an endless shimmer.
+        img.addEventListener('error', () => img.closest('figure').remove(), { once: true });
+      }
+    });
+  }
+
+  function renderChips() {
+    const total = shows.reduce((n, s) => n + s.count, 0);
+    const items = [{ slug: null, title: 'All shows', count: total }, ...shows];
+    $('chips').innerHTML = items.map(s => `
+      <li><button class="chip" type="button" data-slug="${s.slug ?? ''}" aria-pressed="${(s.slug ?? null) === active}">
+        ${esc(s.title)}<span class="n">${s.count}</span>
+      </button></li>`).join('');
+    $('filters').hidden = false;
+  }
+
+  function setActive(slug, { push = true } = {}) {
+    active = slug || null;
+    renderChips();
+    renderShows();
+    if (push) {
+      const url = active ? `?show=${encodeURIComponent(active)}` : location.pathname;
+      history.pushState({ show: active }, '', url);
+    }
+  }
+
+  /* --------------------------------------------------------- lightbox ----- */
+
+  const lb = $('lb'), lbImg = $('lbImg'), lbSpin = $('lbSpinner');
+  let lastFocus = null;
+
+  function show(i) {
+    if (!flat.length) return;
+    index = (i + flat.length) % flat.length;
+    const p = flat[index];
+    lbSpin.hidden = false;
+    lbImg.src = p.url;
+    lbImg.alt = p.alt;
+    $('lbTitle').textContent = p.show.title;
+    $('lbCount').textContent = `${index + 1} / ${flat.length}${p.show.date ? ' · ' + p.show.date : ''}`;
+    $('lbCaption').textContent = p.name || '';
+    $('lbOriginal').href = p.url;
+    const single = flat.length < 2;
+    $('lbPrev').disabled = single;
+    $('lbNext').disabled = single;
+    history.replaceState({ show: active, photo: index + 1 }, '',
+      (active ? `?show=${encodeURIComponent(active)}` : location.pathname) + `#${index + 1}`);
+    // Prefetch neighbours so arrow-key paging feels instant.
+    for (const j of [index + 1, index - 1]) {
+      const n = flat[(j + flat.length) % flat.length];
+      if (n && n.url !== p.url) new Image().src = n.url;
+    }
+  }
+
+  lbImg.addEventListener('load', () => { lbSpin.hidden = true; });
+  lbImg.addEventListener('error', () => { lbSpin.hidden = true; });
+
+  function open(i) {
+    lastFocus = document.activeElement;
+    show(i);
+    if (!lb.open) lb.showModal();
+  }
+  function close() {
+    if (lb.open) lb.close();
+  }
+  lb.addEventListener('close', () => {
+    lbImg.removeAttribute('src');
+    history.replaceState({ show: active }, '', active ? `?show=${encodeURIComponent(active)}` : location.pathname);
+    lastFocus?.focus();
+  });
+
+  $('lbClose').addEventListener('click', close);
+  $('lbPrev').addEventListener('click', () => show(index - 1));
+  $('lbNext').addEventListener('click', () => show(index + 1));
+  // Click the backdrop (but not the image or controls) to dismiss.
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.id === 'lbStage') close(); });
+
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(flat.length - 1); }
+  });
+
+  let touchX = null;
+  $('lbStage').addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  $('lbStage').addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) show(index + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  /* ------------------------------------------------------------ events --- */
+
+  document.addEventListener('click', e => {
+    const tileBtn = e.target.closest('button.tile');
+    if (tileBtn) return open(Number(tileBtn.dataset.i));
+
+    const chip = e.target.closest('.chip');
+    if (chip) return setActive(chip.dataset.slug || null);
+
+    const expand = e.target.closest('[data-expand]');
+    if (expand) {
+      const show_ = shows.find(s => s.slug === expand.dataset.expand);
+      if (show_) { show_.expanded = true; renderShows(); }
+      const target = $('show-' + show_.slug);
+      target?.scrollIntoView({ block: 'nearest' });
+    }
+  });
+
+  addEventListener('popstate', e => {
+    setActive(new URLSearchParams(location.search).get('show'), { push: false });
+    if (lb.open) close();
+  });
+
+  /* ------------------------------------------------------------- states --- */
+
+  function fail(heading, body) {
+    $('state').hidden = false;
+    $('state').innerHTML = `<h2>${esc(heading)}</h2><p>${body}</p>
+      <a class="btn btn-solid" href="/#join">Join the community</a>`;
+  }
+
+  /* --------------------------------------------------------------- boot --- */
+
+  (async () => {
+    let data;
+    try {
+      const res = await fetch('/api/gallery');
+      data = await res.json();
+      if (!res.ok) throw new Error(data.error || `request failed (${res.status})`);
+    } catch (err) {
+      $('loading').remove();
+      $('loadingLabel').remove();
+      console.error('gallery:', err);
+      fail('The photos aren\u2019t loading.',
+        'Something went wrong fetching the gallery. Try again in a moment \u2014 or come find us in the community, where the photos get posted first.');
+      return;
+    }
+
+    $('loading').remove();
+    $('loadingLabel').remove();
+
+    shows = (data.shows || []).filter(s => s.count > 0).map(s => ({
+      ...s,
+      expanded: false,
+      photos: s.photos.map(p => ({
+        ...p,
+        alt: `${s.title}${p.name ? ' — ' + p.name : ''}`,
+      })),
+    }));
+
+    if (!shows.length) {
+      fail('No photos yet.',
+        'The first show photos will land here. Until then, the community is where everything happens first.');
+      return;
+    }
+
+    const wanted = new URLSearchParams(location.search).get('show');
+    active = shows.some(s => s.slug === wanted) ? wanted : null;
+    renderChips();
+    renderShows();
+
+    // Deep link straight into a photo: /gallery?show=<slug>#<n>
+    const n = Number(location.hash.slice(1));
+    if (Number.isInteger(n) && n >= 1 && n <= flat.length) open(n - 1);
+  })();
+})();
+</script>
+
+</body>
+</html>

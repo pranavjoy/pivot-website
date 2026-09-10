@@ -1,0 +1,17 @@
+{
+  "name": "pivot-collective",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Pivot — Comedy, Community, Collective. Static site plus an S3-backed photo gallery.",
+  "scripts": {
+    "dev": "wrangler pages dev .",
+    "deploy": "wrangler pages deploy ."
+  },
+  "dependencies": {
+    "aws4fetch": "1.0.20"
+  },
+  "devDependencies": {
+    "wrangler": "4.124.0"
+  }
+}
