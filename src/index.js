@@ -1,24 +1,29 @@
 import { handleGallery } from './gallery.js';
+import { handleShows } from './shows.js';
+import { handleContact } from './contact.js';
+
+const ROUTES = {
+  '/api/gallery': { methods: ['GET', 'HEAD'], handle: handleGallery },
+  '/api/shows': { methods: ['GET', 'HEAD'], handle: handleShows },
+  '/api/contact': { methods: ['POST'], handle: handleContact },
+};
 
 /**
  * Static assets in public/ are matched first by the assets router; anything it
- * doesn't recognise lands here. We own /api/gallery and hand everything else
- * back to the asset router so it can apply not_found_handling (404.html).
+ * doesn't recognise lands here. We own the API routes above and hand everything
+ * else back to the asset router so it can apply not_found_handling (404.html).
  */
 export default {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
+    const route = ROUTES[new URL(request.url).pathname];
+    if (!route) return env.ASSETS.fetch(request);
 
-    if (pathname === '/api/gallery') {
-      if (request.method !== 'GET' && request.method !== 'HEAD') {
-        return new Response(JSON.stringify({ error: 'method not allowed' }), {
-          status: 405,
-          headers: { 'content-type': 'application/json; charset=utf-8', allow: 'GET, HEAD' },
-        });
-      }
-      return handleGallery({ request, env, waitUntil: p => ctx.waitUntil(p) });
+    if (!route.methods.includes(request.method)) {
+      return new Response(JSON.stringify({ error: 'method not allowed' }), {
+        status: 405,
+        headers: { 'content-type': 'application/json; charset=utf-8', allow: route.methods.join(', ') },
+      });
     }
-
-    return env.ASSETS.fetch(request);
+    return route.handle({ request, env, waitUntil: p => ctx.waitUntil(p) });
   },
 };

@@ -3,25 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lost the thread — Pivot Collective</title>
+<title>Page not found | Pivot Collective</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#FEFCE3">
+<meta name="theme-color" content="#FFC217">
 <style>
-  @font-face{
-    font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;
-    src:url('/fonts/source-sans-3-latin-200-900.woff2') format('woff2');
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-  }
-  @font-face{
-    font-family:'Gelasio';font-style:normal;font-weight:400 700;font-display:swap;
-    src:url('/fonts/gelasio-latin-400-700.woff2') format('woff2');
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-  }
+  @font-face{font-family:Lato;font-weight:400;font-display:swap;src:url('/fonts/lato-latin-400-normal.woff2') format('woff2');}
+  @font-face{font-family:Lato;font-weight:700;font-display:swap;src:url('/fonts/lato-latin-700-normal.woff2') format('woff2');}
+  @font-face{font-family:Lato;font-weight:900;font-style:italic;font-display:swap;src:url('/fonts/lato-latin-900-italic.woff2') format('woff2');}
   :root{
-    --black:#231F20;--pink-ink:#C4055C;--pink-deep:#D10969;--cream:#FEFCE3;--white:#fff;
-    --f1:"Palatino Linotype", Palatino, "Book Antiqua", Gelasio, Georgia, serif;
-    --f2:"Source Sans 3", "Myriad Pro", "Segoe UI", Calibri, system-ui, sans-serif;
+    --black:#231F20;--pink-ink:#C4055C;--pink-deep:#0F0D0E;--cream:#FFC217;--white:#fff;
+    --f1:Lato, system-ui, sans-serif;
+    --f2:Lato, system-ui, sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   body{
@@ -29,17 +22,17 @@
     min-height:100svh;display:grid;place-items:center;padding:40px 28px;text-align:center;
   }
   :focus-visible{outline:2px solid var(--pink-deep);outline-offset:3px;border-radius:4px;}
-  img.mark{width:84px;height:84px;margin-bottom:22px;}
+  .mark{width:190px;height:auto;margin-bottom:22px;}
   .code{font-weight:700;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pink-ink);}
-  h1{font-family:var(--f1);font-size:clamp(2rem,6vw,3rem);font-weight:700;line-height:1.12;margin:12px 0 14px;}
-  p{max-width:460px;margin:0 auto;color:#4a4547;}
+  h1{font-family:var(--f1);font-size:clamp(2rem,6vw,3rem);font-weight:900;font-style:italic;line-height:1.05;margin:12px 0 14px;}
+  p{max-width:460px;margin:0 auto;font-size:1.15rem;}
   .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
   a.btn{
     text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px;
     transition:transform .15s ease, background-color .2s;
   }
   .solid{background:var(--pink-deep);color:var(--white);}
-  .solid:hover{background:var(--pink-ink);transform:translateY(-2px);}
+  .solid:hover{background:var(--black);transform:translateY(-2px);}
   .ghost{border:1.5px solid var(--black);color:var(--black);}
   .ghost:hover{background:var(--black);color:var(--cream);transform:translateY(-2px);}
   @media (prefers-reduced-motion: reduce){*{transition:none !important;}}
@@ -47,13 +40,12 @@
 </head>
 <body>
   <main>
-    <img class="mark" src="/favicon.svg" alt="Pivot" width="84" height="84">
-    <p class="code">Error 404</p>
+    <svg viewBox="0 0 484 369" aria-hidden="true" class="mark"><path fill="#fff" d="M159 361C155 361 152 361 152 360C151 360 149 359 147 359C132 355 99 341 88 332C86 330 84 329 83 329C83 329 82 328 81 328C80 327 79 326 78 326C76 326 72 323 72 320C72 318 71 317 67 317C60 316 55 312 40 296C40 295 39 294 39 294C39 293 37 290 34 286C26 275 20 266 18 259C17 258 16 256 15 254C14 253 13 250 13 248C12 246 11 244 11 243C10 243 10 240 9 237C9 234 8 232 8 231C7 231 7 195 8 195C8 194 9 192 9 189C10 186 10 183 11 183C11 182 12 179 12 177C13 174 14 170 15 167C17 165 18 162 18 162C18 160 27 143 30 137C32 135 33 133 33 132C33 132 35 129 38 126C45 116 45 116 51 110C54 106 57 103 57 103C57 102 74 85 75 85C75 85 78 82 81 79C85 76 89 72 91 71C95 68 103 61 105 59C106 59 107 58 107 58C108 58 110 57 112 55C114 53 116 52 117 52C117 52 119 51 120 50C121 48 124 46 136 39C139 38 142 36 144 34C174 15 205 6 238 7C246 8 253 8 253 9C254 9 258 10 262 10C267 11 271 11 272 12C273 13 278 14 287 16C289 17 292 18 292 18C293 18 295 19 297 20C299 20 301 21 302 21C303 21 306 23 308 23C313 25 325 31 327 32C328 33 329 33 330 34C331 34 332 35 333 35C334 36 335 36 336 37C337 37 338 38 339 38C340 39 343 40 345 41C351 44 371 57 373 60C374 60 375 61 375 61C376 61 377 62 378 62C382 66 387 70 388 70C389 70 420 101 424 105C432 116 435 120 435 120C435 121 437 124 440 128C445 134 448 139 452 147C453 148 454 150 456 152C459 156 460 158 461 161C462 162 463 165 464 166C468 172 470 175 475 187C477 190 477 207 475 209C475 210 474 212 474 215C473 217 472 219 471 220C471 221 470 222 470 223C470 224 469 225 468 226C468 227 467 228 467 228C467 229 466 231 464 233C463 234 462 236 462 237C462 237 461 238 460 239C459 240 456 244 453 247C446 256 436 266 423 278C417 283 412 287 411 288C410 289 409 290 409 290C408 290 403 294 399 298C398 298 397 299 397 299C396 299 394 300 392 302C390 303 387 305 385 306C383 307 380 309 378 311C375 312 370 315 366 317C362 319 358 322 357 322C353 324 338 331 332 333C329 334 326 336 326 336C325 336 323 337 321 338C319 338 317 339 316 339C315 340 307 343 303 344C301 344 299 345 298 345C298 345 296 346 294 347C291 347 289 348 288 348C287 349 284 350 281 350C279 351 274 352 270 352C266 353 263 354 262 354C262 354 259 355 255 355C251 356 248 357 248 357C247 357 243 358 238 358C234 359 229 360 228 360C226 361 172 362 159 361z"/><path fill="#0F0D0E" d="M170 362C142 360 114 350 85 331C82 329 77 326 76 325C73 324 72 323 72 319C72 314 68 312 67 316C62 327 23 278 11 246C5 228 6 193 13 172C34 115 86 64 164 24C211 -1 267 2 331 33C378 57 413 87 441 129C480 187 483 197 470 225C453 259 394 307 343 329C340 330 336 332 334 333C311 342 278 352 250 356C245 357 238 358 234 359C216 362 185 363 170 362zM243 351C266 347 289 340 306 332C308 331 313 329 316 328C319 327 324 324 327 322C331 320 333 319 334 319C335 319 371 296 379 290C434 246 452 208 435 172C424 146 381 94 353 71C350 69 347 67 347 66C340 60 311 45 283 33C276 30 270 27 269 27C268 26 267 26 266 26C265 26 263 25 262 25C236 13 210 13 186 24C161 35 139 48 141 51C142 51 149 52 158 52C176 52 180 53 184 59C187 64 185 65 176 66C160 66 148 70 132 81C127 84 122 81 118 75C115 70 115 70 108 76C75 104 47 150 39 190C37 201 39 229 42 236C42 238 44 241 45 244C54 272 89 312 120 329C141 341 156 347 180 351C192 353 231 353 243 351zM194 285C175 283 153 271 151 261C150 252 171 232 192 225C209 219 235 223 249 234C265 246 266 273 252 281C244 285 215 287 194 285zM324 198C320 196 316 191 311 182C310 180 308 176 307 174C302 166 302 166 294 175C286 184 286 184 280 179L275 174L280 165C283 159 287 154 288 153C290 149 289 146 285 140C273 123 272 120 275 117C279 111 287 117 295 131C301 140 300 140 306 135C321 123 338 117 342 123C347 129 342 136 323 147C310 155 310 157 318 170C326 181 328 187 328 194C328 199 327 200 324 198zM161 182C158 179 155 175 153 172C148 163 143 156 140 154C136 151 131 154 119 169C117 172 117 172 111 168C101 163 101 162 116 147C127 136 127 138 116 121C109 111 109 109 113 107C118 104 124 109 132 120C136 127 136 127 141 123C155 112 170 102 173 101C181 99 187 110 182 117C179 121 169 128 167 128C166 128 153 137 151 139C148 143 148 143 157 156C171 175 175 185 171 187C168 189 167 188 161 182zM359 104C356 102 351 98 348 96C342 90 331 84 324 84C293 80 285 76 298 68C316 58 365 84 367 105C368 109 366 108 359 104z"/></svg>
     <h1>This bit didn't land.</h1>
-    <p>The page you were after doesn't exist — which, to be fair, is the riskiest thing about trying new material.</p>
+    <p>This page doesn’t exist. That’s the risk with new material.</p>
     <div class="row">
       <a class="btn solid" href="/">Back to the start</a>
-      <a class="btn ghost" href="/gallery">See the photos</a>
+      <a class="btn ghost" href="/#shows">See upcoming shows</a>
     </div>
   </main>
 </body>

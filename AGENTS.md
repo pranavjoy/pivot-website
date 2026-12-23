@@ -1,8 +1,8 @@
 # Pivot Collective — project notes
 
 Static site (hand-written HTML/CSS/JS, no framework, no build step) deployed as a
-**Cloudflare Worker with static assets**, plus one API route that serves a photo
-gallery from an S3-compatible bucket.
+**Cloudflare Worker with static assets**, plus three API routes: upcoming
+shows, the contact form, and a photo gallery from an S3-compatible bucket.
 
 This was originally a Pages project. It moved to Workers because Pages is
 effectively legacy (new features land on Workers) and because the GitHub CI
@@ -17,14 +17,18 @@ out against a Pages config.
 | `public/index.html`     | The whole home page: inline CSS, inline JS, inline SVG.       |
 | `public/gallery.html`   | Served at `/gallery`. Fetches `/api/gallery` and renders it.  |
 | `public/404.html`       | Custom not-found page, via `assets.not_found_handling`.       |
-| `public/fonts/`         | Self-hosted woff2 (Source Sans 3, Gelasio — both OFL).        |
-| `src/index.js`          | Worker entry: owns `/api/gallery`, delegates the rest.        |
+| `public/shows.json`     | Hand-written shows: sold outside Eventbrite, posters, past.   |
+| `public/img/`           | Show posters and stage photos used on the home page.          |
+| `public/fonts/`         | Self-hosted woff2 (Lato, Gochi Hand — both OFL).              |
+| `src/index.js`          | Worker entry: owns `/api/*`, delegates the rest.              |
+| `src/shows.js`          | `/api/shows`: Eventbrite plus `shows.json`.                   |
+| `src/contact.js`        | `/api/contact`: validates and emails through Resend.          |
 | `src/gallery.js`        | Lists the bucket, groups by show, caches at the edge.         |
-| `test/`                 | `node --test` suite for `src/gallery.js`. No dependencies.    |
+| `test/`                 | `node --test` suites for everything in `src/`. No deps.       |
 | `og-image.svg`          | Source for `public/og-image.png`; see "Regenerating".         |
 
 **Routing.** Static assets are matched first; anything unmatched runs the Worker.
-`src/index.js` handles `/api/gallery` and hands everything else back to
+`src/index.js` handles the `/api/*` routes and hands everything else back to
 `env.ASSETS.fetch(request)`, which is what makes `not_found_handling: "404-page"`
 serve the styled 404 instead of a bare one.
 
@@ -42,7 +46,7 @@ There is deliberately no bundler. Keep the site to one HTML request per page.
 npm install
 cp .dev.vars.example .dev.vars     # then fill in the S3 values
 npm run dev                        # wrangler dev on http://127.0.0.1:8788
-npm test                           # node --test (31 assertions, no deps)
+npm test                           # node --test, no deps
 npm run deploy                     # wrangler deploy
 ```
 
@@ -90,10 +94,52 @@ npx wrangler deploy  # takes assets.directory from wrangler.jsonc
 Check what would be uploaded without shipping it:
 
 ```sh
-npx wrangler deploy --dry-run   # should read 17 files from public/
+npx wrangler deploy --dry-run   # lists what is in public/
 ```
 
 Secrets are **not** set by deploying; see below.
+
+## Shows
+
+The page shows whatever `/api/shows` returns. A show is upcoming until its `end`
+(or three hours after `start`), then moves to "You missed these" by itself if it
+has a poster. Nothing has to be deleted.
+
+**Eventbrite** shows appear automatically once the token is set:
+
+```sh
+npx wrangler secret put EVENTBRITE_TOKEN    # private token, eventbrite.com/platform/api-keys
+```
+
+Every live, public event in the account is listed. If the account also runs
+events that aren't Pivot's, set the var `EVENTBRITE_ORGANIZER_ID`. Answers are
+cached for ten minutes.
+
+**Everything else** goes in `public/shows.json`:
+
+```json
+{ "title": "Off Script", "start": "2027-01-09T19:30:00+01:00", "end": "…",
+  "venue": "The Tunnel & Co.", "city": "Amsterdam", "with": "English Theatre Utrecht",
+  "blurb": "One or two sentences.", "url": "https://tickets…",
+  "poster": "img/posters/off-script.jpg" }
+```
+
+Only `title` and `start` are required. Mind the offset: `+01:00` in winter,
+`+02:00` in summer. To give an Eventbrite show its portrait poster, add an entry
+with its `eventbriteId`; whatever you set there wins over Eventbrite.
+
+## Contact form
+
+Messages are emailed to `CONTACT_TO` through Resend, with reply-to set to the
+sender. Setup: verify `pivot-collective.com` in Resend, then
+
+```sh
+npx wrangler secret put RESEND_API_KEY
+```
+
+Until then the form tells people it didn't go through and offers a ready-made
+email. We don't use Cloudflare's own email binding because it needs Email
+Routing, which takes over the domain's MX records and with them the inbox.
 
 ## Gallery configuration
 
@@ -170,26 +216,19 @@ failures return 502, both as `{"error": "…"}` — never a silent empty gallery
 
 ## Conventions worth preserving
 
-- **Colour**: `--pink` (`#FF007A`) is display-only — it is 3.66:1 on cream, which
-  passes AA for large text but fails for anything small. Use `--pink-ink`
-  (`#C4055C`, 5.75:1) for small text and UI, `--pink-deep` (`#D10969`) for
-  branded backgrounds. All text pairs are verified at AA.
-- **Progressive enhancement**: `<html class="no-js">` is swapped to `js` by an
-  inline script before first paint, and the reveal-on-scroll rules are scoped to
-  `.js`. Without that scoping, `.rv{opacity:0}` hides the entire page when JS
-  fails. The pink join band and dark footer also carry real CSS backgrounds;
-  `html.morph` makes them transparent only once the colour-morph JS is live.
-- **Layout**: any horizontal scroll strip that is a flex item needs
-  `min-width:0`, or `white-space:nowrap` children widen the whole page. Use
-  `justify-content:flex-start` on it — `flex-end` makes the first items
-  unreachable.
-- **Scroll JS**: anything that changes page height (the gallery teaser, webfonts
-  swapping in) must call `relayout()` so the colour-morph stops are re-measured.
+- **Faces**: the drawings are inline `<symbol id="f-…">`s in `index.html`, traced
+  from the "What is Pivot?" Instagram post. The ō in the wordmark is a slot: any
+  face can go in it. `--fill` recolours a face.
+- **Colour**: `--pink` (`#FF007A`) is for shapes and outlines. For small text on
+  cream or white use `--pink-ink`. Text on yellow, lime and paper pink is ink.
+- **WhatsApp is the goal**: every screen has one join button in view. The phone
+  bar hides while the hero, contact form or join section is showing.
+- **Asset paths** on the home page are relative, so it can be previewed anywhere.
 
 ## Verifying changes
 
 ```sh
-npm test               # 31 assertions over src/gallery.js
+npm test
 ```
 
 `src/gallery.js` is written to be testable without a runtime: `listAll` takes a

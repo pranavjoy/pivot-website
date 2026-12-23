@@ -17,3 +17,9 @@ S3_PREFIX=shows/
 # Public base URL photos are served from — a CDN or custom domain in front of
 # the bucket. Leave unset to fall back to S3_ENDPOINT/S3_BUCKET/<key>.
 PUBLIC_BASE_URL=https://photos.pivot-collective.com
+
+# Upcoming shows. Private token from https://www.eventbrite.com/platform/api-keys
+EVENTBRITE_TOKEN=
+
+# Contact form. API key from https://resend.com
+RESEND_API_KEY=

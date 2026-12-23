@@ -1,0 +1,64 @@
+{
+  "shows": [
+    {
+      "title": "Off Script",
+      "start": "2027-01-09T19:30:00+01:00",
+      "end": "2027-01-09T21:00:00+01:00",
+      "venue": "The Tunnel & Co.",
+      "city": "Amsterdam",
+      "with": "English Theatre Utrecht",
+      "blurb": "Actors play a scene from a script. Improvisers join them without one.",
+      "url": "https://weeztix.shop/cfzqqza4",
+      "poster": "img/posters/off-script.jpg"
+    },
+    {
+      "title": "Community Jam",
+      "eventbriteId": "2006493058752",
+      "start": "2026-12-16T19:30:00+01:00",
+      "end": "2026-12-16T21:30:00+01:00",
+      "venue": "The Tunnel & Co.",
+      "city": "Amsterdam",
+      "poster": "img/posters/community-jam.jpg"
+    },
+    {
+      "title": "Mediocre Joy opens for Stacejam",
+      "start": "2026-12-11T19:30:00+01:00",
+      "venue": "Dijktheater",
+      "poster": "img/posters/stacejam.jpg"
+    },
+    {
+      "title": "Mediocre Joy",
+      "start": "2026-11-13T19:30:00+01:00",
+      "venue": "The Attic",
+      "poster": "img/posters/mediocre-joy.jpg"
+    },
+    {
+      "title": "Some Kind of Game Show, episode 2",
+      "start": "2026-10-29T19:30:00+01:00",
+      "venue": "The Tunnel & Co.",
+      "city": "Amsterdam",
+      "poster": "img/posters/some-kind-of-game-show.jpg"
+    },
+    {
+      "title": "Improv Sham",
+      "start": "2026-10-03T19:30:00+02:00",
+      "venue": "The Tunnel & Co.",
+      "city": "Amsterdam",
+      "poster": "img/posters/improv-sham.jpg"
+    },
+    {
+      "title": "Good Damage",
+      "start": "2026-09-25T19:30:00+02:00",
+      "venue": "The Tunnel & Co.",
+      "city": "Amsterdam",
+      "poster": "img/posters/good-damage.jpg"
+    },
+    {
+      "title": "Side Quest",
+      "start": "2026-09-18T21:30:00+02:00",
+      "venue": "Boom Chicago Attic",
+      "city": "Amsterdam",
+      "poster": "img/posters/side-quest.jpg"
+    }
+  ]
+}

@@ -17,8 +17,15 @@
   // Secrets live in the Worker, not here. See AGENTS.md.
   // Locally they come from .dev.vars (gitignored).
   "vars": {
-    "S3_PREFIX": "shows/"
+    "S3_PREFIX": "shows/",
+    // The sending domain must be verified in Resend. See AGENTS.md.
+    "CONTACT_FROM": "Pivot website <website@pivot-collective.com>",
+    "CONTACT_TO": "info@pivot-collective.com"
   },
+  // Five contact messages a minute per visitor.
+  "ratelimits": [
+    { "name": "CONTACT_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
   "observability": {
     "enabled": true
   }
