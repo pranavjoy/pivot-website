@@ -125,13 +125,14 @@ cached for ten minutes.
   "poster": "img/posters/off-script.jpg" }
 ```
 
-Only `title` and `start` are required. Mind the offset: `+01:00` in winter,
+Only `title` and `start` are required. If the time isn't known yet, use just the
+date (`"2027-01-26"`). `"apply": "open-mic"` shows an apply button until there is a `url`. Mind the offset: `+01:00` in winter,
 `+02:00` in summer. To give an Eventbrite show its portrait poster, add an entry
 with its `eventbriteId`; whatever you set there wins over Eventbrite.
 
 **Recurring shows** (Open Mic Night, Improv SH+AM) are written into `index.html`
 under `id="regulars"`. When an upcoming show's title matches, its date and ticket
-link appear on the card. Don't compute the date: the real one sometimes moves.
+link appear on the card. Don't compute the date: they don't follow a fixed weekday.
 
 `/apply?show=open-mic` and `/apply?show=sham` open the form with that show ticked.
 

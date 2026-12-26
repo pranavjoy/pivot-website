@@ -187,7 +187,7 @@ h3{font:italic 900 1.5rem/1.1 Lato,sans-serif}
       <div class="duo">
         <article class="reg">
           <img src="img/open-mic.jpg" width="975" height="560" loading="lazy" alt="Open Mic Night">
-          <div class="txt"><p class="when hand">Last Wednesday of every month</p><p>New jokes, regulars and first-timers. Come and watch, or ask for a spot.</p><p class="next" id="next-open-mic">The next date goes to the WhatsApp group first.</p>
+          <div class="txt"><p class="when hand">Once a month</p><p>New jokes, regulars and first-timers. Come and watch, or ask for a spot.</p><p class="next" id="next-open-mic">The next date goes to the WhatsApp group first.</p>
           <div class="go"><a class="btn" href="apply?show=open-mic">Apply to perform</a></div></div>
         </article>
         <article class="reg">
@@ -310,7 +310,7 @@ h3{font:italic 900 1.5rem/1.1 Lato,sans-serif}
     <div><details><summary>Do I need any experience?<svg class="a" aria-hidden="true"><use href="#f-sad"/></svg><svg class="b" aria-hidden="true"><use href="#f-grin"/></svg></summary><p>No. There are no auditions and nobody checks. Join the group, come to a jam, and get on stage when you feel like it. Or never.</p></details>
 <details><summary>What does it cost?<svg class="a" aria-hidden="true"><use href="#f-flat"/></svg><svg class="b" aria-hidden="true"><use href="#f-love"/></svg></summary><p>The WhatsApp group is free. Shows have their own ticket price, and some nights are free entry. The ticket page tells you.</p></details>
 <details><summary>What happens at a jam?<svg class="a" aria-hidden="true"><use href="#f-scream"/></svg><svg class="b" aria-hidden="true"><use href="#f-laughcry"/></svg></summary><p>It’s an open improv night. People from the audience get up and play scenes together, often with people they met five minutes ago. You can also just watch.</p></details>
-<details><summary>How do I get on stage?<svg class="a" aria-hidden="true"><use href="#f-melt"/></svg><svg class="b" aria-hidden="true"><use href="#f-grin"/></svg></summary><p><a href="apply">Apply here</a> for the open mic, which is the last Wednesday of every month, or for Improv SH+AM, which is once a quarter. At a jam you don’t apply, you just get up.</p></details>
+<details><summary>How do I get on stage?<svg class="a" aria-hidden="true"><use href="#f-melt"/></svg><svg class="b" aria-hidden="true"><use href="#f-grin"/></svg></summary><p><a href="apply">Apply here</a> for the open mic, which is once a month, or for Improv SH+AM, which is once a quarter. At a jam you don’t apply, you just get up.</p></details>
 <details><summary>Where are the shows?<svg class="a" aria-hidden="true"><use href="#f-dizzy"/></svg><svg class="b" aria-hidden="true"><use href="#f-upside"/></svg></summary><p>Mostly at The Tunnel &amp; Co., Bilderdijkstraat 186 in Amsterdam. We also play other venues in Amsterdam and Utrecht, so check the show before you cycle off.</p></details>
 <details><summary>Is it in English?<svg class="a" aria-hidden="true"><use href="#f-moon"/></svg><svg class="b" aria-hidden="true"><use href="#f-grin"/></svg></summary><p>Yes, our shows and jams are in English.</p></details>
 <details><summary>I have an idea for a show. Can you help?<svg class="a" aria-hidden="true"><use href="#f-angry"/></svg><svg class="b" aria-hidden="true"><use href="#f-love"/></svg></summary><p>Yes, that’s half of why we exist. We can help with the venue, tickets, the door, promo, cast, crew and feedback. <a href="#contact" data-topic="show">Tell us your idea</a>. It doesn’t have to be finished.</p></details>
@@ -460,19 +460,22 @@ const fmt = (d, o) => new Intl.DateTimeFormat('en-GB', { timeZone: TZ, ...o }).f
 const time = d => fmt(d, { hour: '2-digit', minute: '2-digit' });
 const link = u => /^https?:\/\//.test(u || '') ? u : '';
 const place = s => [s.venue, s.city].filter(Boolean).join(', ');
-const ends = s => Date.parse(s.end) || Date.parse(s.start) + 3 * 36e5;
+const dayOnly = s => !String(s.start).includes('T'); // time not announced yet
+const ends = s => Date.parse(s.end) || Date.parse(s.start) + (dayOnly(s) ? 24 : 3) * 36e5;
+const when = s => fmt(s.start, { weekday: 'long', day: 'numeric', month: 'long' }) + (dayOnly(s) ? '' : ', ' + time(s.start));
 const BURST = '<svg viewBox="0 0 200 180" aria-hidden="true"><path fill="#fff" stroke="#0F0D0E" stroke-width="6" stroke-linejoin="round" d="M12 34 62 46 74 10 98 42 128 4 134 40 190 18 166 60 196 82 164 98 188 142 142 126 134 172 108 134 84 176 74 132 26 152 44 108 4 98 42 78Z"/></svg>';
 
 function card(s) {
   const url = link(s.url);
   const button = s.soldOut ? `<span class="btn light">Sold out</span>`
-    : url ? `<a class="btn" href="${esc(url)}">${s.free ? 'Get a free ticket' : 'Get tickets'}<span class="vh"> for ${esc(s.title)}</span></a>` : '';
+    : url ? `<a class="btn" href="${esc(url)}">${s.free ? 'Get a free ticket' : 'Get tickets'}<span class="vh"> for ${esc(s.title)}</span></a>`
+    : s.apply ? `<a class="btn" href="apply?show=${esc(s.apply)}">Apply to perform</a>` : '';
   return `<article class="feat">
     <div class="poster">${s.poster ? `<img src="${esc(s.poster)}" alt="Poster for ${esc(s.title)}">` : '<svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#FFC217"/><use href="#f-logo" x="50" y="50" width="200" height="200"/></svg>'}
       <div class="burst">${BURST}<b>${fmt(s.start, { day: 'numeric' })}<small>${fmt(s.start, { month: 'short' })}</small></b></div></div>
     <div class="info"><h3>${esc(s.title)}</h3>
       ${s.blurb ? `<p class="blurb">${esc(s.blurb)}</p>` : ''}
-      <dl><dt>When</dt><dd>${fmt(s.start, { weekday: 'long', day: 'numeric', month: 'long' })}, ${time(s.start)}</dd>
+      <dl><dt>When</dt><dd>${when(s)}</dd>
       ${place(s) ? `<dt>Where</dt><dd>${esc(place(s))}</dd>` : ''}
       ${s.with ? `<dt>With</dt><dd>${esc(s.with)}</dd>` : ''}</dl>${button}</div></article>`;
 }
@@ -484,7 +487,7 @@ function show(list) {
     '<p style="margin-top:24px;font-size:1.25rem">Nothing on sale right now. New dates go to the WhatsApp group first.</p>';
   for (const [id, name] of [['open-mic', /open\s*mic/i], ['sham', /sh\W*am\b/i]]) {
     const n = up.find(s => name.test(s.title));
-    if (n) $('next-' + id).innerHTML = `Next one: ${fmt(n.start, { weekday: 'long', day: 'numeric', month: 'long' })}, ${time(n.start)}.${link(n.url) ? ` <a href="${esc(n.url)}">Get tickets</a>` : ''}`;
+    if (n) $('next-' + id).innerHTML = `Next one: ${when(n)}.${link(n.url) ? ` <a href="${esc(n.url)}">Get tickets</a>` : ''}`;
   }
   $('missed').hidden = !past.length;
   $('past').innerHTML = past.map(s => `<li><img src="${esc(s.poster)}" alt="" loading="lazy"><b>${esc(s.title)}</b><span>${fmt(s.start, { day: 'numeric', month: 'short' })}, ${esc(s.venue)}</span></li>`).join('');

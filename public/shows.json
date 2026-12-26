@@ -1,6 +1,15 @@
 {
   "shows": [
     {
+      "title": "Open Mic Night",
+      "start": "2027-01-26",
+      "venue": "The Tunnel & Co.",
+      "city": "Amsterdam",
+      "blurb": "New jokes, regulars and first-timers. Come and watch, or ask for a spot.",
+      "apply": "open-mic",
+      "poster": "img/open-mic.jpg"
+    },
+    {
       "title": "Off Script",
       "start": "2027-01-09T19:30:00+01:00",
       "end": "2027-01-09T21:00:00+01:00",
