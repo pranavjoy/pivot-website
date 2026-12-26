@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pivot-collective",
+  // Must match the Worker in the dashboard, or `wrangler secret put` misses it.
+  "name": "pivot-collective-website",
   "main": "src/index.js",
   // Keep in step with the pinned wrangler: 4.124.0's runtime supports dates
   // up to 2026-08-22. Bump both together.
