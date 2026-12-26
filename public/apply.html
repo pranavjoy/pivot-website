@@ -128,7 +128,9 @@ footer .logo{width:120px}
         <div><label for="link">Instagram or a clip <span class="opt">(optional)</span></label><input id="link" name="link" maxlength="500"></div>
         <div><label for="message">Anything we should know? <span class="opt">(optional)</span></label><textarea id="message" name="message" maxlength="5000" style="min-height:120px" aria-describedby="message-e"></textarea><p class="err" id="message-e"></p></div>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div id="check"></div>
         <div id="status" role="status"></div>
+        <div><p style="font-size:.98rem">We use this only to reply to you. <a href="/privacy">How we handle your details</a>.</p></div>
         <div><button class="btn" id="send">Send application</button></div>
       </form>
     </div>
@@ -138,6 +140,7 @@ footer .logo{width:120px}
   <a href="/">Back to Pivot</a>
   <a href="https://www.instagram.com/pivot_comedy/">Instagram</a>
   <a href="https://chat.whatsapp.com/LXF9cSXGP380ENqot3avmW?mode=gi_t">WhatsApp</a>
+  <a href="/privacy">Privacy</a>
   <a href="mailto:info@pivot-collective.com">info@pivot-collective.com</a>
 </div></footer>
 <script>
@@ -151,6 +154,18 @@ const mark = errs => ['shows', 'name', 'email', 'experience', 'message'].forEach
   $(k + '-e').textContent = errs[k] || '';
   if (k !== 'shows') errs[k] ? $(k).setAttribute('aria-invalid', 'true') : $(k).removeAttribute('aria-invalid');
 });
+/* ---------- spam check: loaded only when it's switched on ---------- */
+let widget;
+fetch('/api/form').then(r => r.json()).then(({ turnstile }) => {
+  if (!turnstile) return;
+  const s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  s.onload = () => { widget = window.turnstile.render('#check', { sitekey: turnstile, theme: 'light' }); };
+  document.head.append(s);
+}).catch(() => {});
+const token = () => widget === undefined ? undefined : window.turnstile.getResponse(widget);
+const newToken = () => { if (widget !== undefined) window.turnstile.reset(widget); };
+
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const data = new FormData(e.target);
@@ -165,14 +180,15 @@ $('form').addEventListener('submit', async e => {
   if (first) { mood('scream'); return $(first === 'shows' ? 'open-mic' : first).focus(); }
   $('send').disabled = true; $('send').textContent = 'Sending…';
   let res = null;
-  try { res = await fetch('/api/apply', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(v) }); } catch {}
+  try { res = await fetch('/api/apply', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...v, turnstile: token() }) }); } catch {}
   if (res?.ok) {
     mood('love');
     $('formbox').innerHTML = '<div class="sent" tabindex="-1" id="sent"><svg aria-hidden="true"><use href="#f-love"/></svg><h2 style="font-size:1.9rem">Application sent</h2><p>We’ll reply to your email. In the meantime, meet everyone else in the group.</p><a class="btn" href="https://chat.whatsapp.com/LXF9cSXGP380ENqot3avmW?mode=gi_t">Join the WhatsApp group</a></div>';
     return $('sent').focus();
   }
-  $('send').disabled = false; $('send').textContent = 'Send application'; mood('dizzy');
+  $('send').disabled = false; $('send').textContent = 'Send application'; newToken(); mood('dizzy');
   if (res?.status === 422) return mark((await res.json()).errors);
+  if (res?.status === 403 && widget !== undefined) return $('status').textContent = 'The spam check didn’t pass. Wait for it to finish, then send again.';
   if (res?.status === 429) return $('status').textContent = 'That’s a lot of applications. Wait a minute, then send it again.';
   const names = v.shows.map(s => ({ 'open-mic': 'Open Mic Night', sham: 'Improv SH+AM' }[s])).join(' and ');
   const body = [`I'd like to play: ${names}`, `Name: ${v.name}`, v.act && `Act or team: ${v.act}`, `Experience: ${$('experience').selectedOptions[0].text}`, v.link && `Link: ${v.link}`, v.message].filter(Boolean).join('\n');

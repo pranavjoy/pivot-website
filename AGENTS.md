@@ -23,6 +23,9 @@ out against a Pages config.
 | `public/fonts/`         | Self-hosted woff2 (Lato, Gochi Hand — both OFL).              |
 | `src/index.js`          | Worker entry: owns `/api/*`, delegates the rest.              |
 | `src/shows.js`          | `/api/shows`: Eventbrite plus `shows.json`.                   |
+| `public/privacy.html`   | `/privacy`: what we collect and who sees it.                  |
+| `public/_headers`       | Security headers, written by `tools/headers.mjs`.             |
+| `src/security.js`       | Security headers for the Worker, Turnstile, body size limit.  |
 | `src/contact.js`        | `/api/contact` and `/api/apply`: validate, email via Resend.  |
 | `src/gallery.js`        | Lists the bucket, groups by show, caches at the edge.         |
 | `test/`                 | `node --test` suites for everything in `src/`. No deps.       |
@@ -146,8 +149,20 @@ npx wrangler secret put RESEND_API_KEY
 ```
 
 Until then both forms tell people it didn't go through and offers a ready-made
-email. We don't use Cloudflare's own email binding because it needs Email
-Routing, which takes over the domain's MX records and with them the inbox.
+email. ## Security
+
+- **Changes go through a pull request.** A push to `main` deploys, so `main` should
+  only move by merging one whose `test` check passed.
+- **Headers**: `public/_headers` covers static files and is generated. Run
+  `npm run headers` after editing any inline `<script>`; a test catches drift.
+  `src/security.js` covers what the Worker returns. A new third-party script,
+  frame or API host has to be added in `tools/headers.mjs` first.
+- **Forms** refuse other origins, non-JSON and bodies over 40 kB, then check the
+  rate limit, the hidden field and Turnstile. Turnstile is on once both keys exist:
+  `TURNSTILE_SITE_KEY` in `wrangler.jsonc` and
+  `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+- **Privacy**: collecting something new, or adding a company that sees form data,
+  means updating `public/privacy.html` in the same change.
 
 ## Gallery configuration
 
