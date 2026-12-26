@@ -2,12 +2,15 @@
   "shows": [
     {
       "title": "Open Mic Night",
-      "start": "2027-01-26",
+      "eventbriteId": "2007931448013",
+      "start": "2027-01-26T20:00:00+01:00",
+      "end": "2027-01-26T22:00:00+01:00",
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
       "blurb": "New jokes, regulars and first-timers. Come and watch, or ask for a spot.",
-      "apply": "open-mic",
-      "poster": "img/open-mic.jpg"
+      "url": "https://www.eventbrite.nl/e/standup-comedy-in-english-pivot-x-tunnel-open-mic-night-tickets-2007931448013",
+      "free": true,
+      "poster": "img/posters/open-mic-january.jpg"
     },
     {
       "title": "Off Script",
