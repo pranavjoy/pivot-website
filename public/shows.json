@@ -53,8 +53,9 @@
     {
       "title": "Mediocre Joy",
       "start": "2026-11-13T19:30:00+01:00",
-      "venue": "The Attic",
-      "poster": "img/posters/mediocre-joy.jpg"
+      "venue": "Boom Chicago",
+      "poster": "img/posters/mediocre-joy.jpg",
+      "city": "Amsterdam"
     },
     {
       "title": "Some Kind of Game Show, episode 2",
@@ -94,7 +95,7 @@
     {
       "title": "Side Quest",
       "start": "2026-09-18T21:30:00+02:00",
-      "venue": "Boom Chicago Attic",
+      "venue": "Boom Chicago",
       "city": "Amsterdam",
       "poster": "img/posters/side-quest.jpg"
     },
