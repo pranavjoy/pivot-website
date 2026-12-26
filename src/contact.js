@@ -2,6 +2,10 @@
  * POST /api/contact and POST /api/apply — check the form and email it through
  * Resend. Replying to that email replies to the person who wrote in.
  */
+import { passesTurnstile, readLimited, turnstileOn } from './security.js';
+
+const MAX_BYTES = 40_000;
+
 export const TOPICS = {
   question: 'A question',
   show: 'A show idea',
@@ -50,16 +54,27 @@ export function readApplication(data) {
   return { errors, from: f, subject: `${shows.join(' + ')} application from ${f.name}`, text };
 }
 
+/** The site key is public. The page loads Turnstile only when it gets one. */
+export const handleFormConfig = ({ env }) => json(200, { turnstile: turnstileOn(env) ? env.TURNSTILE_SITE_KEY : null });
+
 export const handleContact = ctx => handleForm(ctx, readForm);
 export const handleApply = ctx => handleForm(ctx, readApplication);
 
 async function handleForm({ request, env }, read) {
-  const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin) return json(403, { error: 'wrong origin' });
-  if (Number(request.headers.get('content-length')) > 40_000) return json(413, { error: 'too large' });
+  // Browsers always send Origin on a POST, so a missing one isn't our page.
+  if (request.headers.get('origin') !== new URL(request.url).origin) return json(403, { error: 'wrong origin' });
+  if (!/^application\/json\b/i.test(request.headers.get('content-type') || '')) return json(415, { error: 'send json' });
 
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  if (env.CONTACT_LIMIT) {
+    const { success } = await env.CONTACT_LIMIT.limit({ key: ip });
+    if (!success) return json(429, { error: 'too many messages' });
+  }
+
+  const body = await readLimited(request, MAX_BYTES);
+  if (body === null) return json(413, { error: 'too large' });
   let data;
-  try { data = await request.json(); } catch { return json(400, { error: 'not json' }); }
+  try { data = JSON.parse(body); } catch { return json(400, { error: 'not json' }); }
 
   // Hidden field that only bots fill in. Answer as if it worked.
   if (data?.website) return json(200, { ok: true });
@@ -67,10 +82,7 @@ async function handleForm({ request, env }, read) {
   const { errors, from, subject, text } = read(data);
   if (Object.keys(errors).length) return json(422, { errors });
 
-  if (env.CONTACT_LIMIT) {
-    const { success } = await env.CONTACT_LIMIT.limit({ key: request.headers.get('cf-connecting-ip') || 'unknown' });
-    if (!success) return json(429, { error: 'too many messages' });
-  }
+  if (turnstileOn(env) && !await passesTurnstile(data.turnstile, env, ip)) return json(403, { error: 'check failed' });
 
   if (!env.RESEND_API_KEY) return json(503, { error: 'form email is not configured: missing RESEND_API_KEY' });
 

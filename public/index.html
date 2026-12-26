@@ -353,7 +353,9 @@ textarea{min-height:168px;resize:vertical}
         <div><label for="topic">What’s it about?</label><select id="topic" name="topic"><option value="question">I have a question</option><option value="show">I have a show idea</option><option value="venue">I have a venue, or want to partner or sponsor</option><option value="other">Something else</option></select></div>
         <div><label for="message">Your message</label><textarea id="message" name="message" maxlength="5000" aria-describedby="message-e"></textarea><p class="err" id="message-e"></p></div>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div id="check"></div>
         <div id="status" role="status"></div>
+        <div><p style="font-size:.98rem">We use this only to reply to you. <a href="privacy">How we handle your details</a>.</p></div>
         <div><button class="btn" id="send">Send message</button></div>
       </form>
     </div>
@@ -399,6 +401,7 @@ footer .logo{width:120px}
   <a href="https://chat.whatsapp.com/LXF9cSXGP380ENqot3avmW?mode=gi_t">WhatsApp</a>
   <a href="apply">Apply to perform</a>
   <a href="#contact">Contact</a>
+  <a href="privacy">Privacy</a>
   <a href="gallery" id="gal" hidden>Photos</a>
   <a href="mailto:info@pivot-collective.com">info@pivot-collective.com</a>
 </div></footer>
@@ -511,6 +514,18 @@ const mark = errs => ['name', 'email', 'message'].forEach(k => {
   $(k + '-e').textContent = errs[k] || '';
   errs[k] ? $(k).setAttribute('aria-invalid', 'true') : $(k).removeAttribute('aria-invalid');
 });
+/* ---------- spam check: loaded only when it's switched on ---------- */
+let widget;
+fetch('api/form').then(r => r.json()).then(({ turnstile }) => {
+  if (!turnstile) return;
+  const s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  s.onload = () => { widget = window.turnstile.render('#check', { sitekey: turnstile, theme: 'light' }); };
+  document.head.append(s);
+}).catch(() => {});
+const token = () => widget === undefined ? undefined : window.turnstile.getResponse(widget);
+const newToken = () => { if (widget !== undefined) window.turnstile.reset(widget); };
+
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(e.target));
@@ -523,14 +538,15 @@ $('form').addEventListener('submit', async e => {
   if (first) { mood('scream'); return $(first).focus(); }
   $('send').disabled = true; $('send').textContent = 'Sending…';
   let res = null;
-  try { res = await fetch('api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(v) }); } catch {}
+  try { res = await fetch('api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...v, turnstile: token() }) }); } catch {}
   if (res?.ok) {
     mood('love');
     $('formbox').innerHTML = '<div class="sent" tabindex="-1" id="sent"><svg aria-hidden="true"><use href="#f-love"/></svg><h3>Message sent</h3><p>We’ll reply to your email. Until then, the group is open.</p><a class="btn" href="https://chat.whatsapp.com/LXF9cSXGP380ENqot3avmW?mode=gi_t">Join the WhatsApp group</a></div>';
     return $('sent').focus();
   }
-  $('send').disabled = false; $('send').textContent = 'Send message'; mood('dizzy');
+  $('send').disabled = false; $('send').textContent = 'Send message'; newToken(); mood('dizzy');
   if (res?.status === 422) return mark((await res.json()).errors);
+  if (res?.status === 403 && widget !== undefined) return $('status').textContent = 'The spam check didn’t pass. Wait for it to finish, then send again.';
   if (res?.status === 429) return $('status').textContent = 'That’s a lot of messages. Wait a minute, then send it again.';
   const mail = `mailto:info@pivot-collective.com?subject=${encodeURIComponent('Message from ' + v.name)}&body=${encodeURIComponent(v.message)}`;
   $('status').innerHTML = `Your message didn’t go through. <a href="${esc(mail)}">Send it from your own email</a> to info@pivot-collective.com. We’ve copied the text in for you.`;

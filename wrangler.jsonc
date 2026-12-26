@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pivot-collective",
+  // Must match the Worker in the dashboard, or `wrangler secret put` misses it.
+  "name": "pivot-collective-website",
   "main": "src/index.js",
   // Keep in step with the pinned wrangler: 4.124.0's runtime supports dates
   // up to 2026-08-22. Bump both together.
@@ -20,7 +21,9 @@
     "S3_PREFIX": "shows/",
     // The sending domain must be verified in Resend. See AGENTS.md.
     "CONTACT_FROM": "Pivot website <website@pivot-collective.com>",
-    "CONTACT_TO": "info@pivot-collective.com"
+    "CONTACT_TO": "info@pivot-collective.com",
+    // Public half of the Turnstile widget. Empty means the check is off.
+    "TURNSTILE_SITE_KEY": ""
   },
   // Five contact messages a minute per visitor.
   "ratelimits": [

@@ -23,3 +23,6 @@ EVENTBRITE_TOKEN=
 
 # Contact form. API key from https://resend.com
 RESEND_API_KEY=
+
+# Spam check on the forms. The site key goes in wrangler.jsonc.
+TURNSTILE_SECRET_KEY=
