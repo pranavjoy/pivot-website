@@ -215,17 +215,24 @@ h3{font:italic 900 1.5rem/1.1 Lato,sans-serif}
 .pics{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,72px)}
 .pics figure{position:relative;border:7px solid var(--white);overflow:visible}
 .pics img{width:100%;height:100%;object-fit:cover}
+.pics figure{height:clamp(200px,30vw,400px)}
 .pics figure:nth-child(1){grid-column:1/8;rotate:-1.2deg}
-.pics figure:nth-child(2){grid-column:8/13;rotate:1.6deg}
-.pics figure:nth-child(3){grid-column:1/6;rotate:1.1deg}
-.pics figure:nth-child(4){grid-column:6/13;rotate:-.8deg}
-.pics figure{aspect-ratio:auto;height:clamp(180px,30vw,400px)}
+.pics figure:nth-child(2){grid-column:8/13;rotate:1.4deg}
+.pics figure:nth-child(n+3){height:clamp(170px,23vw,310px)}
+.pics figure:nth-child(3){grid-column:1/5;rotate:1deg}
+.pics figure:nth-child(4){grid-column:5/9;rotate:-1.3deg}
+.pics figure:nth-child(5){grid-column:9/13;rotate:1.1deg}
+.pics figcaption{position:absolute;left:-10px;bottom:12px;background:var(--yellow);color:var(--ink);font:400 clamp(19px,1.8vw,25px)/1 var(--hand);padding:7px 13px 8px;rotate:-2deg}
 .pics .stick{position:absolute;width:clamp(56px,8vw,104px);height:auto;aspect-ratio:1}
 @media (max-width:760px){
   .what .top{grid-template-columns:1fr}
-  .pics{gap:10px}.pics figure{border-width:5px;height:46vw}
-  .pics figure:nth-child(n){grid-column:1/-1}
-  .pics figure:nth-child(2){grid-column:1/7;height:40vw}.pics figure:nth-child(3){grid-column:7/13;height:40vw}
+  .pics{gap:12px}.pics figure{border-width:5px}
+  .pics figure:nth-child(n){grid-column:1/-1;height:52vw}
+  .pics figure:nth-child(2){grid-column:1/7;height:44vw}
+  .pics figure:nth-child(5){grid-column:7/13;height:44vw}
+  .pics figure:nth-child(3),.pics figure:nth-child(4){order:1}
+  .pics figure:nth-child(5) .stick{display:none}
+  .pics figcaption{left:-6px;bottom:8px;padding:5px 10px 6px}
 }
 </style>
 <section class="what dark" id="pivot">
@@ -241,10 +248,11 @@ h3{font:italic 900 1.5rem/1.1 Lato,sans-serif}
       </div>
     </div>
     <div class="pics">
-      <figure><img src="img/photos/singing-line-up.jpg" width="1450" height="816" loading="lazy" alt="Six improvisers with their arms around each other, singing on stage next to a guitarist"><svg class="stick" style="right:-26px;bottom:-30px" aria-hidden="true"><use href="#f-love"/></svg></figure>
-      <figure><img src="img/photos/group-dice.jpg" width="850" height="850" loading="lazy" style="object-position:50% 40%" alt="Seven performers squeezed together for a photo, holding giant dice"></figure>
-      <figure><img src="img/photos/bucket.jpg" width="1450" height="816" loading="lazy" style="object-position:35% 50%" alt="A performer shouting with one fist in the air and a metal bucket in the other hand"></figure>
-      <figure><img src="img/photos/three-on-stage.jpg" width="1450" height="816" loading="lazy" alt="Three performers mid-scene, two with their arms in the air"><svg class="stick" style="left:-30px;top:-34px" aria-hidden="true"><use href="#f-laughcry"/></svg></figure>
+      <figure><img src="img/photos/singing-line-up.jpg" width="1450" height="816" loading="lazy" alt="Six improvisers with their arms around each other, singing on stage next to a guitarist"><svg class="stick" style="right:44px;bottom:-30px" aria-hidden="true"><use href="#f-love"/></svg><figcaption>Improv SH+AM</figcaption></figure>
+      <figure><img src="img/photos/stand-up.jpg" width="1000" height="1000" loading="lazy" style="object-position:50% 22%" alt="A comedian grinning into the microphone against a purple backdrop"><figcaption>Stand-up</figcaption></figure>
+      <figure><img src="img/photos/off-script.jpg" width="1300" height="865" loading="lazy" style="object-position:50% 70%" alt="Two performers mid-scene, one yelling with an arm flung out, the other holding a script"><figcaption>Off Script</figcaption></figure>
+      <figure><img src="img/photos/side-quest.jpg" width="1300" height="918" loading="lazy" alt="Three performers on stage, one holding a giant yellow twenty-sided die"><figcaption>Side Quest</figcaption></figure>
+      <figure><img src="img/photos/mediocre-joy.jpg" width="1100" height="825" loading="lazy" alt="Two performers side by side on stage, both gesturing with their hands"><svg class="stick" style="right:-26px;top:-34px" aria-hidden="true"><use href="#f-laughcry"/></svg><figcaption>Mediocre Joy</figcaption></figure>
     </div>
   </div>
 </section>
