@@ -19,12 +19,15 @@
   // Locally they come from .dev.vars (gitignored).
   "vars": {
     "S3_PREFIX": "shows/",
-    // The sending domain must be verified in Resend. See AGENTS.md.
-    "CONTACT_FROM": "Pivot website <website@pivot-collective.com>",
-    "CONTACT_TO": "info@pivot-collective.com",
+    "CONTACT_FROM": "website@pivot-collective.com",
     // Public half of the Turnstile widget. Empty means the check is off.
     "TURNSTILE_SITE_KEY": ""
   },
+  // Form messages. Can only send as this address. Where they go is the secret
+  // CONTACT_INBOX, because this repo is public. See AGENTS.md.
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["website@pivot-collective.com"] }
+  ],
   // Five contact messages a minute per visitor.
   "ratelimits": [
     { "name": "CONTACT_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }

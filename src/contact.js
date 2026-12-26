@@ -1,6 +1,6 @@
 /**
- * POST /api/contact and POST /api/apply — check the form and email it through
- * Resend. Replying to that email replies to the person who wrote in.
+ * POST /api/contact and POST /api/apply — check the form and email it with
+ * Cloudflare Email Service. Replying to that email replies to the person who wrote in.
  */
 import { passesTurnstile, readLimited, turnstileOn } from './security.js';
 
@@ -84,21 +84,18 @@ async function handleForm({ request, env }, read) {
 
   if (turnstileOn(env) && !await passesTurnstile(data.turnstile, env, ip)) return json(403, { error: 'check failed' });
 
-  if (!env.RESEND_API_KEY) return json(503, { error: 'form email is not configured: missing RESEND_API_KEY' });
+  if (!env.EMAIL || !env.CONTACT_INBOX) return json(503, { error: 'form email is not configured' });
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({
-      from: env.CONTACT_FROM,
-      to: [env.CONTACT_TO],
-      reply_to: from.email,
+  try {
+    await env.EMAIL.send({
+      from: { email: env.CONTACT_FROM, name: 'Pivot website' },
+      to: env.CONTACT_INBOX,
+      replyTo: from.email,
       subject,
       text,
-    }),
-  });
-  if (!res.ok) {
-    console.error('Resend answered', res.status, (await res.text()).slice(0, 300));
+    });
+  } catch (err) {
+    console.error('Form email failed', err.code || err.name);   // the code only: messages can hold addresses
     return json(502, { error: 'could not send' });
   }
   return json(200, { ok: true });
