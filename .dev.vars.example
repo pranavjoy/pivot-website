@@ -21,8 +21,8 @@ PUBLIC_BASE_URL=https://photos.pivot-collective.com
 # Upcoming shows. Private token from https://www.eventbrite.com/platform/api-keys
 EVENTBRITE_TOKEN=
 
-# Contact form. API key from https://resend.com
-RESEND_API_KEY=
+# Where form messages go. Locally nothing is really sent.
+CONTACT_INBOX=you@example.com
 
 # Spam check on the forms. The site key goes in wrangler.jsonc.
 TURNSTILE_SECRET_KEY=

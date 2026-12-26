@@ -26,7 +26,7 @@ out against a Pages config.
 | `public/privacy.html`   | `/privacy`: what we collect and who sees it.                  |
 | `public/_headers`       | Security headers, written by `tools/headers.mjs`.             |
 | `src/security.js`       | Security headers for the Worker, Turnstile, body size limit.  |
-| `src/contact.js`        | `/api/contact` and `/api/apply`: validate, email via Resend.  |
+| `src/contact.js`        | `/api/contact` and `/api/apply`: validate and email.           |
 | `src/gallery.js`        | Lists the bucket, groups by show, caches at the edge.         |
 | `test/`                 | `node --test` suites for everything in `src/`. No deps.       |
 | `og-image.svg`          | Source for `public/og-image.png`; see "Regenerating".         |
@@ -141,15 +141,21 @@ link appear on the card. Don't compute the date: they don't follow a fixed weekd
 
 ## Contact and application forms
 
-Messages are emailed to `CONTACT_TO` through Resend, with reply-to set to the
-sender. Setup: verify `pivot-collective.com` in Resend, then
+Messages go out through Cloudflare Email Service (the `EMAIL` binding), with
+reply-to set to the sender. There is no API key. The recipient has to be a
+**verified destination address** in Cloudflare Email Routing, meaning the real
+inbox that `info@` forwards to, not `info@` itself:
 
 ```sh
-npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put CONTACT_INBOX
 ```
 
-Until then both forms tell people it didn't go through and offers a ready-made
-email. ## Security
+Until that is set, both forms tell people it didn't go through and offer a
+ready-made email. Failed sends are logged with Cloudflare's error code:
+`E_RECIPIENT_NOT_ALLOWED` or `E_RECIPIENT_PLAN_RESTRICTED` means the inbox isn't
+verified, `E_SENDER_*` means the domain isn't set up for sending.
+
+## Security
 
 - **Changes go through a pull request.** A push to `main` deploys, so `main` should
   only move by merging one whose `test` check passed.
