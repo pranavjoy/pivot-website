@@ -15,6 +15,7 @@ out against a Pages config.
 | ----------------------- | ------------------------------------------------------------ |
 | `public/`               | **Everything that gets deployed.** Nothing else is uploaded.  |
 | `public/index.html`     | The whole home page: inline CSS, inline JS, inline SVG.       |
+| `public/apply.html`     | `/apply`: performer applications for the recurring shows.     |
 | `public/gallery.html`   | Served at `/gallery`. Fetches `/api/gallery` and renders it.  |
 | `public/404.html`       | Custom not-found page, via `assets.not_found_handling`.       |
 | `public/shows.json`     | Hand-written shows: sold outside Eventbrite, posters, past.   |
@@ -22,7 +23,7 @@ out against a Pages config.
 | `public/fonts/`         | Self-hosted woff2 (Lato, Gochi Hand — both OFL).              |
 | `src/index.js`          | Worker entry: owns `/api/*`, delegates the rest.              |
 | `src/shows.js`          | `/api/shows`: Eventbrite plus `shows.json`.                   |
-| `src/contact.js`        | `/api/contact`: validates and emails through Resend.          |
+| `src/contact.js`        | `/api/contact` and `/api/apply`: validate, email via Resend.  |
 | `src/gallery.js`        | Lists the bucket, groups by show, caches at the edge.         |
 | `test/`                 | `node --test` suites for everything in `src/`. No deps.       |
 | `og-image.svg`          | Source for `public/og-image.png`; see "Regenerating".         |
@@ -128,7 +129,13 @@ Only `title` and `start` are required. Mind the offset: `+01:00` in winter,
 `+02:00` in summer. To give an Eventbrite show its portrait poster, add an entry
 with its `eventbriteId`; whatever you set there wins over Eventbrite.
 
-## Contact form
+**Recurring shows** (Open Mic Night, Improv SH+AM) are written into `index.html`
+under `id="regulars"`. When an upcoming show's title matches, its date and ticket
+link appear on the card. Don't compute the date: the real one sometimes moves.
+
+`/apply?show=open-mic` and `/apply?show=sham` open the form with that show ticked.
+
+## Contact and application forms
 
 Messages are emailed to `CONTACT_TO` through Resend, with reply-to set to the
 sender. Setup: verify `pivot-collective.com` in Resend, then
@@ -137,7 +144,7 @@ sender. Setup: verify `pivot-collective.com` in Resend, then
 npx wrangler secret put RESEND_API_KEY
 ```
 
-Until then the form tells people it didn't go through and offers a ready-made
+Until then both forms tell people it didn't go through and offers a ready-made
 email. We don't use Cloudflare's own email binding because it needs Email
 Routing, which takes over the domain's MX records and with them the inbox.
 

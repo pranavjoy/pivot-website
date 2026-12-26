@@ -1,6 +1,6 @@
 import { test, describe, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { handleContact } from '../src/contact.js';
+import { handleContact, handleApply } from '../src/contact.js';
 
 const good = { name: 'Ada', email: 'ada@example.com', topic: 'show', message: 'I have an idea' };
 const env = { RESEND_API_KEY: 'k', CONTACT_FROM: 'Site <s@p.test>', CONTACT_TO: 'info@p.test' };
@@ -41,5 +41,22 @@ describe('contact', () => {
     globalThis.fetch = async () => new Response('no', { status: 403 });
     assert.equal((await post(good)).status, 502);
     console.error = err;
+  });
+});
+
+describe('apply', () => {
+  const send = body => handleApply({ env, request: new Request('https://p.test/api/apply', { method: 'POST', body: JSON.stringify(body) }) });
+  test('one application can cover both shows', async () => {
+    let sent;
+    globalThis.fetch = async (_, o) => { sent = JSON.parse(o.body); return Response.json({}); };
+    const r = await send({ name: 'Ada', email: 'ada@example.com', shows: ['open-mic', 'sham'], experience: 'first', act: 'The Countesses' });
+    assert.equal(r.status, 200);
+    assert.equal(sent.subject, 'Open Mic Night + Improv SH+AM application from Ada');
+    assert.match(sent.text, /Act or team: The Countesses/);
+  });
+  test('needs a known show and an experience level, but no message', async () => {
+    const r = await send({ name: 'Ada', email: 'ada@example.com', shows: ['toString'] });
+    assert.equal(r.status, 422);
+    assert.deepEqual(Object.keys((await r.json()).errors), ['shows', 'experience']);
   });
 });

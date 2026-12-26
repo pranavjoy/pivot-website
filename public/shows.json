@@ -27,6 +27,14 @@
       "poster": "img/posters/stacejam.jpg"
     },
     {
+      "title": "Open Mic Night",
+      "eventbriteId": "2005631301212",
+      "start": "2026-12-02T20:00:00+01:00",
+      "venue": "The Tunnel & Co.",
+      "city": "Amsterdam",
+      "poster": "img/posters/open-mic-december.jpg"
+    },
+    {
       "title": "Mediocre Joy",
       "start": "2026-11-13T19:30:00+01:00",
       "venue": "The Attic",
@@ -38,6 +46,20 @@
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
       "poster": "img/posters/some-kind-of-game-show.jpg"
+    },
+    {
+      "title": "Open Mic Night",
+      "start": "2026-10-14T20:00:00+02:00",
+      "venue": "The Tunnel & Co.",
+      "city": "Amsterdam",
+      "poster": "img/posters/open-mic-october.jpg"
+    },
+    {
+      "title": "Comedy Night",
+      "start": "2026-10-10T20:00:00+02:00",
+      "venue": "The Tunnel & Co.",
+      "city": "Amsterdam",
+      "poster": "img/posters/comedy-night-october.jpg"
     },
     {
       "title": "Improv Sham",
@@ -59,6 +81,13 @@
       "venue": "Boom Chicago Attic",
       "city": "Amsterdam",
       "poster": "img/posters/side-quest.jpg"
+    },
+    {
+      "title": "Standup Comedy Night",
+      "start": "2026-09-05T20:00:00+02:00",
+      "venue": "The Tunnel & Co.",
+      "city": "Amsterdam",
+      "poster": "img/posters/standup-night-september.jpg"
     }
   ]
 }

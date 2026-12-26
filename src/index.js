@@ -1,11 +1,12 @@
 import { handleGallery } from './gallery.js';
 import { handleShows } from './shows.js';
-import { handleContact } from './contact.js';
+import { handleApply, handleContact } from './contact.js';
 
 const ROUTES = {
   '/api/gallery': { methods: ['GET', 'HEAD'], handle: handleGallery },
   '/api/shows': { methods: ['GET', 'HEAD'], handle: handleShows },
   '/api/contact': { methods: ['POST'], handle: handleContact },
+  '/api/apply': { methods: ['POST'], handle: handleApply },
 };
 
 /**
