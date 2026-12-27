@@ -504,7 +504,7 @@ function card(s, i, all) {
       ${s.with ? `<dt>With</dt><dd>${esc(s.with)}</dd>` : ''}</dl>${button}</div></article>`;
 }
 /* One show at a time, moving on by itself until someone takes over. */
-const EVERY = 6000;
+const EVERY = 3000;
 const ICON = {
   prev: '<path d="M15 4 7 12l8 8"/>', next: '<path d="m9 4 8 8-8 8"/>',
   pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M8 5v14l11-7Z" fill="currentColor"/>',
