@@ -21,6 +21,8 @@ out against a Pages config.
 | `public/shows.json`     | Hand-written shows: sold outside Eventbrite, posters, past.   |
 | `public/img/`           | Show posters and stage photos used on the home page.          |
 | `public/shows/`         | One page per past show, written by `tools/shows.mjs`.         |
+| `public/shows.html`, `open-mic.html`, `improv-jam.html` | Also written by `tools/shows.mjs`. |
+| `content/pages.json`    | Text for the open mic and improv jam pages. Not deployed.     |
 | `content/shows.json`    | Text, photos and credits for those pages. Not deployed.       |
 | `public/fonts/`         | Self-hosted woff2 (Lato, Gochi Hand — both OFL).              |
 | `src/index.js`          | Worker entry: owns `/api/*`, delegates the rest.              |
@@ -149,6 +151,12 @@ the photos are on Instagram:
    `start`, `venue` and `poster`.
 4. `npm run shows`, which writes `public/shows/*.html` and `sitemap.xml`. Don't
    edit those by hand. Also run it after changing the menu or styles in `index.html`.
+
+**Being found.** `/open-mic` and `/improv-jam` exist for people searching for
+those; their text is in `content/pages.json`. `/shows` lists all past shows. Add
+a new edition's page name to `past` in `content/pages.json`. The same command,
+`npm run shows`, writes all of them. A test checks titles, descriptions, links,
+structured data and the sitemap. `/gallery` is `noindex` while it has no photos.
 
 **Recurring shows** (Open Mic Night, Improv SH+AM) are written into `index.html`
 under `id="regulars"`. When an upcoming show's title matches, its date and ticket

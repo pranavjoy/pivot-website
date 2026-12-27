@@ -1,0 +1,43 @@
+{
+  "open-mic": {
+    "title": "English stand-up open mic in Amsterdam | Pivot Collective",
+    "description": "Monthly stand-up open mic in English at The Tunnel & Co. in Amsterdam. New jokes, regulars and first-timers. Come and watch, or apply for a spot.",
+    "short": "Open mic", "h1": "Stand-up open mic in Amsterdam",
+    "image": "img/open-mic.jpg", "imageAlt": "Open Mic Night, with a drawing of a microphone on a long cable",
+    "match": "open\\s*mic", "apply": "open-mic", "often": "Once a month",
+    "where": "Usually The Tunnel & Co., Bilderdijkstraat 186, Amsterdam",
+    "about": ["Once a month we put a microphone in a room and see what happens. New jokes, regulars and first-timers, all in English.", "Come and watch, or ask for a spot and try your jokes on people who came to laugh."],
+    "questions": [
+      ["How do I get a spot?", "Fill in the application form and pick Open Mic Night. Tell us a bit about your experience, even if that’s none."],
+      ["I’ve never done stand-up. Can I still apply?", "Yes. First-timers are half the point of an open mic."],
+      ["Can I just come and watch?", "Please do. Claim a ticket on the ticket page so we know how many people to expect."],
+      ["Is it in English?", "Yes, all our shows are."]
+    ],
+    "beforeTitle": "Earlier open mics",
+    "past": ["open-mic-december-2026", "open-mic-october-2026"]
+  },
+  "improv-jam": {
+    "title": "Improv jam in Amsterdam: Improv SH+AM | Pivot Collective",
+    "description": "Improv SH+AM is half show, half jam, in English, in Amsterdam. Improv teams play first, then the stage is open to anyone. No auditions.",
+    "short": "Improv jam", "h1": "Improv jam in Amsterdam",
+    "image": "img/improv-sham.jpg", "imageAlt": "Improv SH+AM artwork",
+    "match": "sh\\W*am\\b|\\bjam\\b", "apply": "sham", "often": "Once a quarter",
+    "where": "Usually The Tunnel & Co., Bilderdijkstraat 186, Amsterdam",
+    "about": ["Improv SH+AM is half show, half jam. Improv teams play first. Then the stage is open and you’re the line-up.", "A jam is an open improv night: people from the audience get up and play scenes together, often with people they met five minutes ago."],
+    "credit": "@dooner.jpg", "creditUrl": "https://www.instagram.com/dooner.jpg/",
+    "photos": [
+      ["improv-sham/jam.jpg", "Two people playing a scene at the improv jam, hands on their heads"],
+      ["improv-sham/scene.jpg", "Improvisers flailing at each other on stage at Improv SH+AM"],
+      ["improv-sham/mediocre-joy.jpg", "Musical improv group Mediocre Joy singing at Improv SH+AM"],
+      ["improv-sham/mic.jpg", "An improviser holding out an invisible microphone to a scene partner"]
+    ],
+    "questions": [
+      ["Do I need improv experience to join the jam?", "No. There are no auditions and nobody checks. Get up when you feel like it, or never."],
+      ["Do I have to sign up for the jam?", "No, you just get up. Only improv teams who want to play the show part apply."],
+      ["I have an improv team. Can we play?", "Yes. Fill in the application form and pick Improv SH+AM."],
+      ["Is it in English?", "Yes, all our shows and jams are."]
+    ],
+    "beforeTitle": "Earlier jams",
+    "past": ["community-jam-december-2026", "improv-sham-october-2026"]
+  }
+}

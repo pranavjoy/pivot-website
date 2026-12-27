@@ -14,7 +14,7 @@ export function build() {
   for (const f of readdirSync(pub).filter(f => f.endsWith('.html')).sort()) {
     const html = readFileSync(new URL(f, pub), 'utf8');
     for (const [, attrs, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
-      if (!/\bsrc=/.test(attrs)) hashes.add(`'sha256-${createHash('sha256').update(code).digest('base64')}'`);
+      if (!/\bsrc=|ld\+json/.test(attrs)) hashes.add(`'sha256-${createHash('sha256').update(code).digest('base64')}'`);   // data blocks don't run
     }
   }
   const csp = [
