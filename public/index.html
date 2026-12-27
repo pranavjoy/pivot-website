@@ -501,7 +501,8 @@ function card(s, i, all) {
       ${s.blurb ? `<p class="blurb">${esc(s.blurb)}</p>` : ''}
       <dl><dt>When</dt><dd>${when(s)}</dd>
       ${place(s) ? `<dt>Where</dt><dd>${esc(place(s))}</dd>` : ''}
-      ${s.with ? `<dt>With</dt><dd>${esc(s.with)}</dd>` : ''}</dl>${button}</div></article>`;
+      ${s.with ? `<dt>With</dt><dd>${esc(s.with)}</dd>` : ''}
+      ${s.opener ? `<dt>Opener</dt><dd>${esc(s.opener)}</dd>` : ''}</dl>${button}</div></article>`;
 }
 /* One show at a time, moving on by itself until someone takes over. */
 const EVERY = 3000;

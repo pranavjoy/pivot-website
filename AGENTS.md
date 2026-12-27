@@ -123,7 +123,7 @@ cached for ten minutes.
 
 ```json
 { "title": "Off Script", "start": "2027-01-09T19:30:00+01:00", "end": "…",
-  "venue": "The Tunnel & Co.", "city": "Amsterdam", "with": "English Theatre Utrecht",
+  "venue": "The Tunnel & Co.", "city": "Amsterdam", "with": "English Theatre Utrecht", "opener": "Mediocre Joy",
   "blurb": "One or two sentences.", "url": "https://tickets…",
   "poster": "img/posters/off-script.jpg" }
 ```
