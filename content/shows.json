@@ -9,6 +9,12 @@
     "facts": { "Main act": "Stacey Smith", "Opener": "Mediocre Joy" },
     "instagram": ["https://www.instagram.com/pivot_comedy/p/DgpVLjyDUAM/"]
   },
+  "improv-sham-winter-december-2026": {
+    "about": ["The second Improv SH+AM, in its winter coat. Santa Claus and Sinterklaas had a complicated relationship to work out, and took everyone through three improvised Christmas worlds while they did.", "There was a very romantic TV movie, a made-up Christmas Carol and a little Christmas horror. After that came the jam, with the audience on stage."],
+    "facts": { "Romance": "Why Not Meese?", "Christmas Carol": "Sophie and 2 Old Dudes", "Horror": "Luca, Dylan and Pranav", "And then": "You, at the jam" },
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/DgfasOajR_c/"],
+    "apply": "sham"
+  },
   "open-mic-december-2026": {
     "about": ["New jokes, regulars and first-timers, all on one microphone."],
     "apply": "open-mic"
