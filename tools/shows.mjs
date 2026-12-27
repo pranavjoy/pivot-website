@@ -119,7 +119,7 @@ ${photos.length ? `<section class="pix dark"><div class="in">
 </div></section>
 ` : ''}<section class="next"><div class="in">
   <h2>Don’t miss the next one</h2>
-  <div class="go"><a class="btn" href="/#shows">See upcoming shows</a><a class="btn light" href="${esc(x.wa)}">Join the WhatsApp group</a>${c.apply ? `<a class="btn light" href="/apply?show=${esc(c.apply)}">Apply to perform</a>` : ''}</div>
+  <div class="go"><a class="btn" href="/#shows">See upcoming shows</a><a class="btn light" href="${esc(x.wa)}">Join the community</a>${c.apply ? `<a class="btn light" href="/apply?show=${esc(c.apply)}">Apply to perform</a>` : ''}</div>
   <nav class="near" aria-label="More past shows">${near(older, 'Before this')}${near(newer, 'After this')}</nav>
 </div></section>
 </main>
