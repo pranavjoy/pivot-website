@@ -129,6 +129,14 @@
       "city": "Amsterdam",
       "poster": "img/posters/standup-night-september.jpg",
       "page": "standup-september-2026"
+    },
+    {
+      "title": "Chaotic Cupid Cabaret",
+      "start": "2026-07-16T19:30:00+02:00",
+      "venue": "OT301",
+      "city": "Amsterdam",
+      "poster": "img/posters/chaotic-cupid-cabaret.jpg",
+      "page": "chaotic-cupid-cabaret-july-2026"
     }
   ]
 }

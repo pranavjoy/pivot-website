@@ -112,5 +112,18 @@
       ["standup-september/1.jpg", "A smiling comedian in glasses, hand out to the crowd"],
       ["standup-september/6.jpg", "A microphone on its stand, waiting in purple light"]
     ]
+  },
+  "chaotic-cupid-cabaret-july-2026": {
+    "about": ["A comedy and variety night about dating gone wrong, and the first show by Chaotic Cupid Cabaret. A bunch of Pivot people joined them on stage in the Ventilator Cinema at OT301, and it sold out.", "There were love experts you could almost trust, a stormy barber romance, Berlin waiters who spat in the drinks and one very sexy water gun."],
+    "facts": { "Made with": "Chaotic Cupid Cabaret" },
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/DbQeRSTDUv-/"],
+    "photos": [
+      ["chaotic-cupid/1.jpg", "The whole cast squeezed together on stage in corsets, pearls and red dresses"],
+      ["chaotic-cupid/2.jpg", "A performer at the microphone in front of the Chaotic Cupid Cabaret curtain"],
+      ["chaotic-cupid/3.jpg", "Performers peering into the distance while one covers his face in the middle"],
+      ["chaotic-cupid/5.jpg", "A performer with bright red hair and a black corset, smiling up at the light"],
+      ["chaotic-cupid/4.jpg", "A comedian in a leaf-print shirt telling a story into the microphone"],
+      ["chaotic-cupid/6.jpg", "A singer in red sequins, pearls and long white gloves"]
+    ]
   }
 }
