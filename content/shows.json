@@ -11,8 +11,20 @@
   },
   "improv-sham-winter-december-2026": {
     "about": ["The second Improv SH+AM, in its winter coat. Santa Claus and Sinterklaas had a complicated relationship to work out, and took everyone through three improvised Christmas worlds while they did.", "There was a very romantic TV movie, a made-up Christmas Carol and a little Christmas horror. After that came the jam, with the audience on stage."],
-    "facts": { "Romance": "Why Not Meese?", "Christmas Carol": "Sophie and 2 Old Dudes", "Horror": "Luca, Dylan and Pranav", "And then": "You, at the jam" },
-    "instagram": ["https://www.instagram.com/pivot_comedy/p/DgfasOajR_c/"],
+    "facts": { "Santa and Sint": "Greg and Lea", "Romance": "Why Not Meese?", "Christmas Carol": "Sophie and 2 Old Dudes", "Horror": "Luca, Dylan and Pranav", "And then": "You, at the jam" },
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/DgfasOajR_c/", "https://www.instagram.com/p/DgcVWvcAGON/"],
+    "photos": [
+      ["improv-sham-winter/leaning.jpg", "Santa Claus with his arms crossed, next to Sinterklaas giving him a sideways look"],
+      ["improv-sham-winter/rivalry.jpg", "Greg and Lea in The Heatestest Rivalry: Santa Claus and Sinterklaas facing each other across a fire"],
+      ["improv-sham-winter/caught.jpg", "Sinterklaas caught at the urinals, with Santa Claus peering over his shoulder"],
+      ["improv-sham-winter/romance.jpg", "Why Not Meese? in A Romantic Shmallmark Shmovie: five performers among Christmas trees and hearts"],
+      ["improv-sham-winter/line-up.jpg", "Show and jam line-up: the whole cast around the edge, with Santa Claus and Sinterklaas at the bottom"],
+      ["improv-sham-winter/beards.jpg", "Santa Claus and Sinterklaas up close, all beard and suspicious eyes"],
+      ["improv-sham-winter/carol.jpg", "Sophie and 2 Old Dudes in An Improvised Christmas Carol: Sophie in a fake beard with a pipe"],
+      ["improv-sham-winter/face-off.jpg", "Santa Claus and Sinterklaas nose to nose, beards touching"],
+      ["improv-sham-winter/horror.jpg", "Luca, Dylan and Pranav in A Little Christmas Horror, between Christmas trees"],
+      ["improv-sham-winter/urinals.jpg", "Santa Claus and Sinterklaas from behind, side by side at the urinals"]
+    ],
     "apply": "sham"
   },
   "open-mic-december-2026": {
