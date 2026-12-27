@@ -48,6 +48,7 @@
     "about": ["Our second night of stand-up at The Tunnel & Co. Comedians came from far and wide to do a set, and Rushali kept the evening together as host."],
     "facts": { "Host": "Rushali" },
     "credit": "@bogdandobrin", "creditUrl": "https://www.instagram.com/bogdandobrin/",
+    "creditName": "Bogdan Dobrin", "creditSite": "https://bogdandobrin.com/",
     "instagram": ["https://www.instagram.com/pivot_comedy/p/DebS-y2DtLX/"],
     "photos": [
       ["comedy-night/2.jpg", "A comedian in a red sports shirt, grinning with the mic stand in one hand"],
@@ -77,6 +78,7 @@
     "about": ["Anam and Igor brought their work-in-progress show to Amsterdam: two misfits turning life’s cruel jokes into better ones."],
     "facts": { "On stage": "Anam and Igor" },
     "credit": "@bogdandobrin", "creditUrl": "https://www.instagram.com/bogdandobrin/",
+    "creditName": "Bogdan Dobrin", "creditSite": "https://bogdandobrin.com/",
     "instagram": ["https://www.instagram.com/multi.anamatic/p/Dd1o0WljmzE/"],
     "photos": [
       ["good-damage/1.jpg", "A comedian smiling into the microphone with one hand raised"],
@@ -100,6 +102,7 @@
   "standup-september-2026": {
     "about": ["Our very first stand-up night at The Tunnel & Co. It sold out, the room was packed, and we decided to do it again."],
     "credit": "@bogdandobrin", "creditUrl": "https://www.instagram.com/bogdandobrin/",
+    "creditName": "Bogdan Dobrin", "creditSite": "https://bogdandobrin.com/",
     "instagram": ["https://www.instagram.com/pivot_comedy/p/Dc_fsNKDcvN/"],
     "photos": [
       ["standup-september/3.jpg", "A comedian with red hair on stage, seen over the heads of the audience"],
