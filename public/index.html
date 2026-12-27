@@ -586,7 +586,6 @@ function show(list) {
     if (n) $('next-' + id).innerHTML = `Next one: ${when(n)}.${link(n.url) ? ` <a href="${esc(n.url)}">Get tickets</a>` : ''}`;
   }
   $('missed').hidden = !past.length;
-  if (location.hash === '#missed') requestAnimationFrame(() => $('missed').scrollIntoView());
   $('past').innerHTML = past.map(s => {
     const inside = `<img src="${esc(s.poster)}" alt="" loading="lazy"><b>${esc(s.title)}</b><span>${fmt(s.start, { day: 'numeric', month: 'short' })}, ${esc(s.venue)}</span>`;
     return `<li>${recap(s) ? `<a href="${esc(recap(s))}">${inside}</a>` : inside}</li>`;
@@ -604,6 +603,19 @@ function show(list) {
       offers: link(s.url) ? { '@type': 'Offer', url: s.url, availability: 'https://schema.org/' + (s.soldOut ? 'SoldOut' : 'InStock'), ...(s.free ? { price: 0, priceCurrency: 'EUR' } : {}) } : undefined });
     document.head.append(ld);
   }
+}
+/* Arriving at /#faq and friends: the shows load above and push the section down.
+   Keep it in place while the page settles, until the visitor does something. */
+if (location.hash.length > 1 && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  const id = location.hash.slice(1), stop = new AbortController();
+  const hold = new ResizeObserver(() => {
+    const el = $(id);
+    if (el && !el.hidden) el.scrollIntoView({ behavior: 'instant' });
+  });
+  stop.signal.addEventListener('abort', () => hold.disconnect());
+  for (const e of ['wheel', 'touchstart', 'pointerdown', 'mousedown', 'keydown', 'hashchange']) addEventListener(e, () => stop.abort(), { signal: stop.signal, passive: true });
+  setTimeout(() => stop.abort(), 8000);
+  hold.observe(document.body);
 }
 const load = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); });
 load('api/shows').catch(() => load('shows.json')).then(d => show(d.shows)).catch(() => {
