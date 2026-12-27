@@ -31,13 +31,15 @@
       "end": "2026-12-16T21:30:00+01:00",
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
-      "poster": "img/posters/community-jam.jpg"
+      "poster": "img/posters/community-jam.jpg",
+      "page": "community-jam-december-2026"
     },
     {
       "title": "Mediocre Joy opens for Stacejam",
       "start": "2026-12-11T19:30:00+01:00",
       "venue": "Dijktheater",
-      "poster": "img/posters/stacejam.jpg"
+      "poster": "img/posters/stacejam.jpg",
+      "page": "stacejam-december-2026"
     },
     {
       "title": "Open Mic Night",
@@ -45,70 +47,88 @@
       "start": "2026-12-02T20:00:00+01:00",
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
-      "poster": "img/posters/open-mic-december.jpg"
+      "poster": "img/posters/open-mic-december.jpg",
+      "page": "open-mic-december-2026"
+    },
+    {
+      "title": "Off Script",
+      "start": "2026-11-27T20:00:00+01:00",
+      "venue": "Café Stathe",
+      "city": "Utrecht",
+      "poster": "img/posters/off-script-utrecht.jpg",
+      "page": "off-script-utrecht-november-2026"
     },
     {
       "title": "Standup Comedy Night",
       "start": "2026-11-14T20:00:00+01:00",
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
-      "poster": "img/posters/standup-night-november-rachel-wu.jpg"
+      "poster": "img/posters/standup-night-november-rachel-wu.jpg",
+      "page": "standup-november-2026"
     },
     {
       "title": "Mediocre Joy",
       "start": "2026-11-13T19:30:00+01:00",
       "venue": "Boom Chicago",
       "poster": "img/posters/mediocre-joy.jpg",
-      "city": "Amsterdam"
+      "city": "Amsterdam",
+      "page": "mediocre-joy-november-2026"
     },
     {
       "title": "Some Kind of Game Show, episode 2",
       "start": "2026-10-29T19:30:00+01:00",
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
-      "poster": "img/posters/some-kind-of-game-show.jpg"
+      "poster": "img/posters/some-kind-of-game-show.jpg",
+      "page": "some-kind-of-game-show-october-2026"
     },
     {
       "title": "Open Mic Night",
       "start": "2026-10-14T20:00:00+02:00",
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
-      "poster": "img/posters/open-mic-october.jpg"
+      "poster": "img/posters/open-mic-october.jpg",
+      "page": "open-mic-october-2026"
     },
     {
       "title": "Comedy Night",
       "start": "2026-10-10T20:00:00+02:00",
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
-      "poster": "img/posters/comedy-night-october.jpg"
+      "poster": "img/posters/comedy-night-october.jpg",
+      "page": "comedy-night-october-2026"
     },
     {
       "title": "Improv Sham",
       "start": "2026-10-03T19:30:00+02:00",
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
-      "poster": "img/posters/improv-sham.jpg"
+      "poster": "img/posters/improv-sham.jpg",
+      "page": "improv-sham-october-2026"
     },
     {
       "title": "Good Damage",
       "start": "2026-09-25T19:30:00+02:00",
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
-      "poster": "img/posters/good-damage.jpg"
+      "poster": "img/posters/good-damage.jpg",
+      "page": "good-damage-september-2026"
     },
     {
       "title": "Side Quest",
       "start": "2026-09-18T21:30:00+02:00",
       "venue": "Boom Chicago",
       "city": "Amsterdam",
-      "poster": "img/posters/side-quest.jpg"
+      "poster": "img/posters/side-quest.jpg",
+      "page": "side-quest-september-2026"
     },
     {
       "title": "Standup Comedy Night",
       "start": "2026-09-05T20:00:00+02:00",
       "venue": "The Tunnel & Co.",
       "city": "Amsterdam",
-      "poster": "img/posters/standup-night-september.jpg"
+      "poster": "img/posters/standup-night-september.jpg",
+      "page": "standup-september-2026"
     }
   ]
 }

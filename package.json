@@ -8,6 +8,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "headers": "node tools/headers.mjs",
+    "shows": "node tools/shows.mjs",
     "test": "node --test"
   },
   "dependencies": {

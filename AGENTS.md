@@ -20,6 +20,8 @@ out against a Pages config.
 | `public/404.html`       | Custom not-found page, via `assets.not_found_handling`.       |
 | `public/shows.json`     | Hand-written shows: sold outside Eventbrite, posters, past.   |
 | `public/img/`           | Show posters and stage photos used on the home page.          |
+| `public/shows/`         | One page per past show, written by `tools/shows.mjs`.         |
+| `content/shows.json`    | Text, photos and credits for those pages. Not deployed.       |
 | `public/fonts/`         | Self-hosted woff2 (Lato, Gochi Hand — both OFL).              |
 | `src/index.js`          | Worker entry: owns `/api/*`, delegates the rest.              |
 | `src/shows.js`          | `/api/shows`: Eventbrite plus `shows.json`.                   |
@@ -132,6 +134,21 @@ Only `title` and `start` are required. If the time isn't known yet, use just the
 date (`"2027-01-26"`). `"apply": "open-mic"` shows an apply button until there is a `url`. Mind the offset: `+01:00` in winter,
 `+02:00` in summer. To give an Eventbrite show its portrait poster, add an entry
 with its `eventbriteId`; whatever you set there wins over Eventbrite.
+
+**Past shows get their own page** at `/shows/<name>`, linked from "You missed
+these". An upcoming show always links to its ticket page. After it's over, the
+thumbnail keeps going to the ticket page until the show has a page. Make one once
+the photos are on Instagram:
+
+1. Put the photos in `public/img/shows/<folder>/` as JPEG, about 1000 px wide.
+2. Add the text to `content/shows.json` under a name like `off-script-january-2027`:
+   `about` (paragraphs), and optionally `facts`, `photos` (`[file, description]`),
+   `credit`, `creditUrl`, `instagram`, `apply`.
+3. Add `"page": "off-script-january-2027"` to the show in `public/shows.json`.
+   An Eventbrite show needs an entry there with its `eventbriteId`, `title`,
+   `start`, `venue` and `poster`.
+4. `npm run shows`, which writes `public/shows/*.html` and `sitemap.xml`. Don't
+   edit those by hand. Also run it after changing the menu or styles in `index.html`.
 
 **Recurring shows** (Open Mic Night, Improv SH+AM) are written into `index.html`
 under `id="regulars"`. When an upcoming show's title matches, its date and ticket

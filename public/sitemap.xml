@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://pivot-collective.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://pivot-collective.com/gallery</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://pivot-collective.com/</loc></url>
+  <url><loc>https://pivot-collective.com/gallery</loc></url>
   <url><loc>https://pivot-collective.com/apply</loc></url>
   <url><loc>https://pivot-collective.com/privacy</loc></url>
+  <url><loc>https://pivot-collective.com/shows/community-jam-december-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/stacejam-december-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/open-mic-december-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/off-script-utrecht-november-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/standup-november-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/mediocre-joy-november-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/some-kind-of-game-show-october-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/open-mic-october-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/comedy-night-october-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/improv-sham-october-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/good-damage-september-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/side-quest-september-2026</loc></url>
+  <url><loc>https://pivot-collective.com/shows/standup-september-2026</loc></url>
 </urlset>

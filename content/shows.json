@@ -1,0 +1,113 @@
+{
+  "community-jam-december-2026": {
+    "about": ["Our first Community Jam, and a free one: a present to everyone to close the year. Improv group Time Well Wasted hosted, and anyone who wanted to could get up and play."],
+    "facts": { "Hosts": "Time Well Wasted" },
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/Dg0L3g-xDOP/"]
+  },
+  "stacejam-december-2026": {
+    "about": ["Mediocre Joy opened for Stacey Smith and her one-woman musical, Stacejam.", "Their set: the musical revival of B.E.S.T.I.E.S., a 90s TV show you definitely remember. Nicoletta fell into a giant can of soup, that one."],
+    "facts": { "Main act": "Stacey Smith", "Opener": "Mediocre Joy" },
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/DgpVLjyDUAM/"]
+  },
+  "open-mic-december-2026": {
+    "about": ["New jokes, regulars and first-timers, all on one microphone."],
+    "apply": "open-mic"
+  },
+  "off-script-utrecht-november-2026": {
+    "about": ["Actors learn a scene. Improvisers get nothing and have to make it work. This was the first Off Script, made together with English Theatre Utrecht, and it sold out.", "After an opening by ETU Brute, scenes from Cyrano de Bergerac, Hedda Gabler and Guards! Guards! went places their writers never planned. There was also a preview of I’m Gonna Marry You Tobey Maguire."],
+    "facts": { "With": "English Theatre Utrecht", "Opener": "ETU Brute", "Scripted": "Alisa, Artem, Astrid, Candido, Eef, Grace", "Unscripted": "Dolf, Dylan, Greg, Lea, Lucía, Stacey, Vassilis" },
+    "credit": "Jonatan",
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/DgdCojBDYXl/"],
+    "photos": [
+      ["off-script/1.jpg", "A performer pointing a toy gun at her scene partner, who shields his face"],
+      ["off-script/3.jpg", "A performer pressing a finger to her scene partner’s lips"],
+      ["off-script/2.jpg", "Two performers mid-scene, one holding a script and the other throwing his hands wide"],
+      ["off-script/4.jpg", "A performer leaning back against the wall, script in hand"],
+      ["off-script/5.jpg", "Two performers hugging on stage while the rest of the cast looks on"]
+    ]
+  },
+  "standup-november-2026": {
+    "about": ["The third Pivot x Tunnel stand-up night. Comedy comes in threes, so this was the one to catch."],
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/DfjmLVHkRUA/"]
+  },
+  "mediocre-joy-november-2026": {
+    "about": ["A full hour of Mediocre Joy, our own musical improv group. They make up songs on the spot, and you end up singing along."],
+    "facts": { "On stage": "Astrid, Dolf, Dylan, Karo, Lea, Manon, Mike" },
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/DfSXD09RmEY/"]
+  },
+  "some-kind-of-game-show-october-2026": {
+    "about": ["The second episode of a game show. Some kind of game show, anyway."],
+    "facts": { "Host": "Rushali", "Comedy officer": "Debbie" },
+    "instagram": ["https://www.instagram.com/ilahsur/p/Dd6XAV9IEGx/"]
+  },
+  "open-mic-october-2026": {
+    "about": ["New jokes, regulars and first-timers, all on one microphone."],
+    "apply": "open-mic"
+  },
+  "comedy-night-october-2026": {
+    "about": ["Our second night of stand-up at The Tunnel & Co. Comedians came from far and wide to do a set, and Rushali kept the evening together as host."],
+    "facts": { "Host": "Rushali" },
+    "credit": "@bogdandobrin", "creditUrl": "https://www.instagram.com/bogdandobrin/",
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/DebS-y2DtLX/"],
+    "photos": [
+      ["comedy-night/2.jpg", "A comedian in a red sports shirt, grinning with the mic stand in one hand"],
+      ["comedy-night/1.jpg", "A comedian laughing into the microphone against a pink wall"],
+      ["comedy-night/3.jpg", "A comedian in glasses and a black turtleneck, smiling at the crowd"],
+      ["comedy-night/4.jpg", "A comedian in a denim jacket in the middle of a joke"],
+      ["comedy-night/5.jpg", "A comedian in a pink polo shirt, smiling with the microphone in hand"],
+      ["comedy-night/6.jpg", "Two people in caps talking over a drink, in silhouette"]
+    ]
+  },
+  "improv-sham-october-2026": {
+    "about": ["The first ever Improv SH+AM: half show, half jam.", "At Once started the night with seven performers, five short games and one rehearsal. Mediocre Joy followed with made-up songs about Jesus’s other mom, talking candles and taxidermy. Then the stage was open, and the audience took over."],
+    "facts": { "Line-up": "At Once, Mediocre Joy and you" },
+    "credit": "@dooner.jpg", "creditUrl": "https://www.instagram.com/dooner.jpg/",
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/DeEe4lyjqel/", "https://www.instagram.com/pivot_comedy/p/DeMXEo6jv4p/", "https://www.instagram.com/pivot_comedy/p/DeR6oBMDfYg/"],
+    "photos": [
+      ["improv-sham/at-once.jpg", "Three performers striking a pose, arms out and arms up"],
+      ["improv-sham/scene.jpg", "Two performers flailing at each other while others watch"],
+      ["improv-sham/mediocre-joy.jpg", "Three singers with their arms around each other, reaching for the audience"],
+      ["improv-sham/dance.jpg", "Two performers dancing with the group behind them"],
+      ["improv-sham/mic.jpg", "A performer holding out an invisible microphone to someone in a pink cap"],
+      ["improv-sham/jam.jpg", "Two people at the jam with their hands on their heads, one screaming"]
+    ],
+    "apply": "sham"
+  },
+  "good-damage-september-2026": {
+    "about": ["Anam and Igor brought their work-in-progress show to Amsterdam: two misfits turning life’s cruel jokes into better ones."],
+    "facts": { "On stage": "Anam and Igor" },
+    "credit": "@bogdandobrin", "creditUrl": "https://www.instagram.com/bogdandobrin/",
+    "instagram": ["https://www.instagram.com/multi.anamatic/p/Dd1o0WljmzE/"],
+    "photos": [
+      ["good-damage/1.jpg", "A comedian smiling into the microphone with one hand raised"],
+      ["good-damage/3.jpg", "A comedian in glasses holding up a small notebook"],
+      ["good-damage/2.jpg", "A comedian laughing at the mic stand with both hands up"],
+      ["good-damage/4.jpg", "Three comedians with their arms around each other after the show"]
+    ]
+  },
+  "side-quest-september-2026": {
+    "about": ["Improv meets D&D. Six adventurers, one dungeon master, and an audience that rolled the dice.", "Couches got claimed, wild magic exploded and a great many D20s flew across the stage."],
+    "facts": { "Adventurers": "Astrid, Dylan, Luca, Mike, Pranav, Sophie", "Dungeon master": "Dolf" },
+    "credit": "@the_trigger_happy_cameramen and friends in the audience", "creditUrl": "https://www.instagram.com/the_trigger_happy_cameramen/",
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/DdzQ1CFEXL_/"],
+    "photos": [
+      ["side-quest/1.jpg", "The whole cast squeezed together, holding dice from tiny to giant"],
+      ["side-quest/4.jpg", "A performer in a starry wizard hat, clutching a giant die and looking alarmed"],
+      ["side-quest/2.jpg", "Two performers with their arms in the air, meeting in a high five"],
+      ["side-quest/3.jpg", "A performer lounging across two chairs while another leans over him"]
+    ]
+  },
+  "standup-september-2026": {
+    "about": ["Our very first stand-up night at The Tunnel & Co. It sold out, the room was packed, and we decided to do it again."],
+    "credit": "@bogdandobrin", "creditUrl": "https://www.instagram.com/bogdandobrin/",
+    "instagram": ["https://www.instagram.com/pivot_comedy/p/Dc_fsNKDcvN/"],
+    "photos": [
+      ["standup-september/3.jpg", "A comedian with red hair on stage, seen over the heads of the audience"],
+      ["standup-september/5.jpg", "A comedian in a cap and round glasses, beer in one hand"],
+      ["standup-september/4.jpg", "A comedian in a patterned shirt with a hand on her forehead"],
+      ["standup-september/2.jpg", "A comedian with notes written on the back of his hand"],
+      ["standup-september/1.jpg", "A smiling comedian in glasses, hand out to the crowd"],
+      ["standup-september/6.jpg", "A microphone on its stand, waiting in purple light"]
+    ]
+  }
+}
