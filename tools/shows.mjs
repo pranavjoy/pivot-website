@@ -92,7 +92,8 @@ function page({ title, desc, path, image, ld, script = '', main }, x) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/${esc(image)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#FFC217">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replaceAll('<', '\\u003c')}</script>
