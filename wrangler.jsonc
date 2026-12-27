@@ -20,8 +20,8 @@
   "vars": {
     "S3_PREFIX": "shows/",
     "CONTACT_FROM": "website@pivot-collective.com",
-    // Public half of the Turnstile widget. Empty means the check is off.
-    "TURNSTILE_SITE_KEY": ""
+    // Public half of the Turnstile widget "Pivot forms". Empty means the check is off.
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAHEjBbfrGFdp0hhT"
   },
   // Form messages. Can only send as this address. Where they go is the secret
   // CONTACT_INBOX, because this repo is public. See AGENTS.md.
