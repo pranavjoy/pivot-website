@@ -1,6 +1,6 @@
 # Written by tools/headers.mjs. Don't edit by hand.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-09hZ4+yEgTIoEFU8GcU5TnsTopUrHMMF85fvOLsjwHs=' 'sha256-dNdlBplWR5bDZDI+YCKolkPPL27/gS/a7SNuPT2Lg0A=' 'sha256-fNesdlytV6tu4ITV7kZ1emeDWmg41Ye72koBiToienE=' 'sha256-yHPhbn9907nFTTGb9ahb/tU3OzBqMe5uNVjXXm4KJ+4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-09hZ4+yEgTIoEFU8GcU5TnsTopUrHMMF85fvOLsjwHs=' 'sha256-dNdlBplWR5bDZDI+YCKolkPPL27/gS/a7SNuPT2Lg0A=' 'sha256-fNesdlytV6tu4ITV7kZ1emeDWmg41Ye72koBiToienE=' 'sha256-jWYy/JXqY53WLfevDkZTdSQozuEVqpsq2gIeUp1Q3Qk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

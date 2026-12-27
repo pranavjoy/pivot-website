@@ -177,6 +177,7 @@ h3{font:italic 900 1.5rem/1.1 Lato,sans-serif}
 .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:22px var(--pad) 12px;margin-inline:calc(var(--pad)*-1);list-style:none;scrollbar-color:var(--yellow) transparent}
 .strip li{flex:0 0 clamp(170px,21vw,238px);scroll-snap-align:center;font-size:.98rem;line-height:1.3}
 .strip img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;margin-bottom:10px}
+.strip a{display:block;text-decoration:none}.strip a:hover b{text-decoration:underline;text-underline-offset:4px}.strip a img{transition:translate .12s}.strip a:hover img{translate:0 -4px}
 .strip b{display:block}
 .strip span{color:#d9d3d5}
 @media (max-width:760px){
@@ -567,7 +568,9 @@ function reel(box, shows) {
 function show(list) {
   const now = Date.now();
   const up = list.filter(s => ends(s) > now).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
-  const past = list.filter(s => ends(s) <= now && s.poster).sort((a, b) => Date.parse(b.start) - Date.parse(a.start)).slice(0, 16);
+  const past = list.filter(s => ends(s) <= now && s.poster).sort((a, b) => Date.parse(b.start) - Date.parse(a.start)).slice(0, 24);
+  // A past show links to its own page. Until that exists, to where the tickets were.
+  const recap = s => /^[a-z0-9-]+$/.test(s.page || '') ? 'shows/' + s.page : link(s.url);
   if (up.length) reel($('up'), up);
   else $('up').innerHTML = '<p style="margin-top:24px;font-size:1.25rem">Nothing on sale right now. New dates go to the WhatsApp group first.</p>';
   for (const [id, name] of [['open-mic', /open\s*mic/i], ['sham', /sh\W*am\b/i]]) {
@@ -575,7 +578,11 @@ function show(list) {
     if (n) $('next-' + id).innerHTML = `Next one: ${when(n)}.${link(n.url) ? ` <a href="${esc(n.url)}">Get tickets</a>` : ''}`;
   }
   $('missed').hidden = !past.length;
-  $('past').innerHTML = past.map(s => `<li><img src="${esc(s.poster)}" alt="" loading="lazy"><b>${esc(s.title)}</b><span>${fmt(s.start, { day: 'numeric', month: 'short' })}, ${esc(s.venue)}</span></li>`).join('');
+  if (location.hash === '#missed') requestAnimationFrame(() => $('missed').scrollIntoView());
+  $('past').innerHTML = past.map(s => {
+    const inside = `<img src="${esc(s.poster)}" alt="" loading="lazy"><b>${esc(s.title)}</b><span>${fmt(s.start, { day: 'numeric', month: 'short' })}, ${esc(s.venue)}</span>`;
+    return `<li>${recap(s) ? `<a href="${esc(recap(s))}">${inside}</a>` : inside}</li>`;
+  }).join('');
   for (const s of up) {
     const ld = document.createElement('script'); ld.type = 'application/ld+json';
     ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ComedyEvent', name: s.title, startDate: s.start, endDate: s.end, description: s.blurb,
