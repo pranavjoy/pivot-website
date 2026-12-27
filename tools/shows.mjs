@@ -134,7 +134,11 @@ const photoSection = (h2, photos, note) => !photos.length ? '' : `<section class
 </div></section>
 `;
 const photosOf = c => (c.photos || []).map(([f, alt]) => ['img/shows/' + f, alt]);
-const creditOf = c => c.credit && `Photos: ${c.creditUrl ? `<a href="${esc(c.creditUrl)}">${esc(c.credit)}</a>` : esc(c.credit)}.`;
+const link = (url, text) => url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text);
+// With a website: "Photos: Name (@handle)." Without one: "Photos: @handle."
+const creditOf = c => c.credit && `Photos: ${c.creditSite
+  ? `${link(c.creditSite, c.creditName)} (${link(c.creditUrl, c.credit)})`
+  : link(c.creditUrl, c.credit)}.`;
 const joinButtons = (x, extra = '') => `<div class="go"><a class="btn" href="/#shows">See upcoming shows</a><a class="btn light" href="${esc(x.wa)}">Join the community</a>${extra}</div>`;
 
 function showPage(s, c, { newer, older }, x) {
