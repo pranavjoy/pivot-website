@@ -165,6 +165,9 @@ structured data and the sitemap. `/gallery` is `noindex` while it has no photos.
 the next show in `/api/shows` that still has tickets, and lists later ones at the
 bottom, so it needs no upkeep. Its menu and phone bar sell tickets instead of the
 community. Its text is in `content/tickets.json`.
+Keep its `title` and `description` free of show names and dates: Google can keep
+showing them long after the page has moved on. The script adds the featured
+show's structured data, which carries its own date.
 
 **Recurring shows** (Open Mic Night, Improv SH+AM) are written into `index.html`
 under `id="regulars"`. When an upcoming show's title matches, its date and ticket

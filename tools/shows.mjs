@@ -339,6 +339,18 @@ function ticket(s) {
     + (buyable(s) ? '<a class="btn" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + label(s) + '</a>'
       : '<span class="btn light">' + (s.soldOut ? 'Sold out' : 'Not on sale yet') + '</span>') + '</div></article>';
 }
+// Tells search engines which show is on the ticket. Same shape as on the home page.
+function describe(s) {
+  const ld = document.createElement('script'); ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ComedyEvent', name: s.title, startDate: s.start, endDate: s.end || undefined, description: s.blurb || undefined, inLanguage: 'en',
+    eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    url: '${SITE}/tickets', image: s.poster ? [new URL(src(s.poster), location.href).href] : undefined,
+    location: s.venue ? { '@type': 'Place', name: s.venue, address: { '@type': 'PostalAddress', streetAddress: STREET[s.venue], addressLocality: s.city || undefined, addressCountry: 'NL' } } : undefined,
+    performer: s.with || s.opener ? [s.with, s.opener].filter(Boolean).map(name => ({ '@type': 'PerformingGroup', name })) : undefined,
+    organizer: ${JSON.stringify(ORG)}, isAccessibleForFree: s.free || undefined,
+    offers: link(s.url) ? { '@type': 'Offer', url: s.url, availability: 'https://schema.org/' + (s.soldOut ? 'SoldOut' : 'InStock'), ...(s.free ? { price: 0, priceCurrency: 'EUR' } : {}) } : undefined });
+  document.head.append(ld);
+}
 const load = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); });
 load('/api/shows').catch(() => load('/shows.json')).then(({ shows }) => {
   const up = shows.filter(s => ends(s) > Date.now()).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
@@ -346,6 +358,7 @@ load('/api/shows').catch(() => load('/shows.json')).then(({ shows }) => {
   const s = up.find(buyable) || up[0];     // the next one you can still get into
   $('soon').textContent = soon(s);
   box.innerHTML = ticket(s);
+  describe(s);
   $('later').innerHTML = up.filter(o => o !== s).slice(0, 4).map(o => '<li><b>' + esc(o.title) + '</b><span>' + when(o) + (o.venue ? ', ' + esc(o.venue) : '') + '</span>'
     + (buyable(o) ? '<a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + label(o) + '<span class="vh"> for ' + esc(o.title) + '</span></a>' : o.soldOut ? 'Sold out' : '') + '</li>').join('');
   $('later').hidden = $('up-next').hidden = !$('later').children.length;
