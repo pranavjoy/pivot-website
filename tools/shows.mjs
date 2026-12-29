@@ -336,7 +336,7 @@ function ticket(s) {
     + '<div class="info"><div><h1>' + esc(s.title) + '</h1>' + (s.blurb ? '<p class="blurb">' + esc(s.blurb) + '</p>' : '') + '</div>'
     + '<dl>' + rows.filter(r => r[1]).map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl></div>'
     + '<div class="stub"><p class="wd">' + fmt(s.start, { weekday: 'long' }) + '</p><p class="num">' + fmt(s.start, { day: 'numeric' }) + '</p><p class="wd">' + fmt(s.start, { month: 'long' }) + '</p>'
-    + (buyable(s) ? '<a class="btn" href="' + esc(s.url) + '">' + label(s) + '</a>'
+    + (buyable(s) ? '<a class="btn" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + label(s) + '</a>'
       : '<span class="btn light">' + (s.soldOut ? 'Sold out' : 'Not on sale yet') + '</span>') + '</div></article>';
 }
 const load = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); });
@@ -347,12 +347,12 @@ load('/api/shows').catch(() => load('/shows.json')).then(({ shows }) => {
   $('soon').textContent = soon(s);
   box.innerHTML = ticket(s);
   $('later').innerHTML = up.filter(o => o !== s).slice(0, 4).map(o => '<li><b>' + esc(o.title) + '</b><span>' + when(o) + (o.venue ? ', ' + esc(o.venue) : '') + '</span>'
-    + (buyable(o) ? '<a href="' + esc(o.url) + '">' + label(o) + '<span class="vh"> for ' + esc(o.title) + '</span></a>' : o.soldOut ? 'Sold out' : '') + '</li>').join('');
+    + (buyable(o) ? '<a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + label(o) + '<span class="vh"> for ' + esc(o.title) + '</span></a>' : o.soldOut ? 'Sold out' : '') + '</li>').join('');
   $('later').hidden = $('up-next').hidden = !$('later').children.length;
   // On a phone, keep the button in reach once the ticket has scrolled away.
   if (!buyable(s)) return;
   const a = bar.firstElementChild;
-  a.href = s.url;
+  a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
   a.textContent = label(s) + ' for ' + s.title;
   new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting)).observe(box);
 }).catch(() => {
@@ -392,7 +392,9 @@ ${TICKETS_CSS}
 <div class="bar" id="bar"><a class="btn" href="#on-sale">Get tickets</a></div>`,
   }, { ...x, logo: x.logo + CROWD.map(x.face).join('') });
   // The one button in the menu sells tickets here, instead of the community.
-  return html.replace(/<a class="btn" href="[^"]*">Join the community<\/a>\n<\/div><\/header>/, '<a class="btn" href="#on-sale">Get tickets</a>\n</div></header>');
+  return html.replace(/<a class="btn" href="[^"]*">Join the community<\/a>\n<\/div><\/header>/, '<a class="btn" href="#on-sale">Get tickets</a>\n</div></header>')
+    // Links to other sites open in a new tab, so this page stays open.
+    .replace(/<a (?=[^>]*href="https?:)(?![^>]*target=)/g, '<a target="_blank" rel="noopener" ');
 }
 
 /** Everything this tool writes: { 'public/…': contents }. */
