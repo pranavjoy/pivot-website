@@ -273,7 +273,7 @@ const TICKETS_CSS = `.sale{background:var(--yellow);padding-block:clamp(32px,5vw
 .sale .msg{min-height:clamp(380px,40vw,500px);font-size:1.25rem;background:var(--white);border:3px solid var(--ink);border-radius:10px;padding:28px}
 .sale .msg h1{font:italic 900 clamp(2.5rem,5.6vw,5rem)/.95 Lato,sans-serif;margin-bottom:.3em}
 .proof{background:var(--ink);color:var(--white);padding-block:clamp(56px,8vw,100px)}
-.proof p{font-size:1.25rem;margin-top:14px}
+.proof p{font-size:1.25rem;margin-top:14px;max-width:34em;text-wrap:balance}
 .proof ul{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .proof li{position:relative;border:7px solid var(--white)}
 .proof li:nth-child(odd){rotate:-1deg}.proof li:nth-child(even){rotate:1deg}
@@ -344,7 +344,7 @@ load('/api/shows').catch(() => load('/shows.json')).then(({ shows }) => {
   box.innerHTML = ticket(s);
   $('later').innerHTML = up.filter(o => o !== s).slice(0, 4).map(o => '<li><b>' + esc(o.title) + '</b><span>' + when(o) + (o.venue ? ', ' + esc(o.venue) : '') + '</span>'
     + (buyable(o) ? '<a href="' + esc(o.url) + '">' + label(o) + '<span class="vh"> for ' + esc(o.title) + '</span></a>' : o.soldOut ? 'Sold out' : '') + '</li>').join('');
-  $('later').hidden = !$('later').children.length;
+  $('later').hidden = $('up-next').hidden = !$('later').children.length;
   // On a phone, keep the button in reach once the ticket has scrolled away.
   if (!buyable(s)) return;
   const a = bar.firstElementChild;
@@ -380,7 +380,7 @@ ${TICKETS_CSS}
   <div>${c.questions.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n  ')}</div>
 </div></section>
 <section class="next"><div class="in">
-  <h2>${esc(c.joinTitle)}</h2>
+  <h2>${esc(c.joinTitle)} <span id="up-next" hidden>${esc(c.laterTitle)}</span></h2>
   <ul class="later" id="later" hidden></ul>
   <p style="font-size:1.25rem;margin-top:14px">${esc(c.join)}</p>
   <div class="go"><a class="btn light" href="${esc(x.wa)}">Join the community</a></div>
