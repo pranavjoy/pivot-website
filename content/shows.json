@@ -1,15 +1,21 @@
 {
   "community-jam-december-2026": {
+    "title": "Community improv jam in Amsterdam, 16 Dec 2026 | Pivot",
+    "description": "Our first Community Jam: a free, open-stage improv night at The Tunnel & Co. in Amsterdam, hosted by Time Well Wasted. Anyone could get up and play.",
     "about": ["Our first Community Jam, and a free one: a present to everyone to close the year. Improv group Time Well Wasted hosted, and anyone who wanted to could get up and play."],
     "facts": { "Hosts": "Time Well Wasted" },
     "instagram": ["https://www.instagram.com/pivot_comedy/p/Dg0L3g-xDOP/"]
   },
   "stacejam-december-2026": {
+    "title": "Stacejam and Mediocre Joy at Dijktheater, Dec 2026 | Pivot",
+    "description": "Musical improv group Mediocre Joy opened for Stacey Smith’s one-woman musical Stacejam at Dijktheater, reviving a 90s TV show you definitely remember.",
     "about": ["Mediocre Joy opened for Stacey Smith and her one-woman musical, Stacejam.", "Their set: the musical revival of B.E.S.T.I.E.S., a 90s TV show you definitely remember. Nicoletta fell into a giant can of soup, that one."],
     "facts": { "Main act": "Stacey Smith", "Opener": "Mediocre Joy" },
     "instagram": ["https://www.instagram.com/pivot_comedy/p/DgpVLjyDUAM/"]
   },
   "improv-sham-winter-december-2026": {
+    "title": "Christmas improv show and jam in Amsterdam, 2026 | Pivot",
+    "description": "Improv SH+AM Winter at The Tunnel & Co.: Santa, Sinterklaas and three improvised Christmas worlds, then a jam with the audience on stage. See the photos.",
     "about": ["The second Improv SH+AM, in its winter coat. Santa Claus and Sinterklaas had a complicated relationship to work out, and took everyone through three improvised Christmas worlds while they did.", "There was a very romantic TV movie, a made-up Christmas Carol and a little Christmas horror. After that came the jam, with the audience on stage."],
     "facts": { "Santa and Sint": "Greg and Lea", "Romance": "Why Not Meese?", "Christmas Carol": "Sophie and 2 Old Dudes", "Horror": "Luca, Dylan and Pranav", "And then": "You, at the jam" },
     "instagram": ["https://www.instagram.com/pivot_comedy/p/DgfasOajR_c/", "https://www.instagram.com/p/DgcVWvcAGON/"],
@@ -28,10 +34,14 @@
     "apply": "sham"
   },
   "open-mic-december-2026": {
+    "title": "Stand-up open mic in Amsterdam, 2 Dec 2026 | Pivot",
+    "description": "Pivot’s December stand-up open mic in English at The Tunnel & Co. in Amsterdam: new jokes, regulars and first-timers. Come to the next one or apply.",
     "about": ["New jokes, regulars and first-timers, all on one microphone."],
     "apply": "open-mic"
   },
   "off-script-utrecht-november-2026": {
+    "title": "Off Script: improv meets theatre in Utrecht, 2026 | Pivot",
+    "description": "Actors learned a scene, improvisers got nothing. Photos and cast from the sold-out first Off Script with English Theatre Utrecht at Café Stathe, Utrecht.",
     "about": ["Actors learn a scene. Improvisers get nothing and have to make it work. This was the first Off Script, made together with English Theatre Utrecht, and it sold out.", "After an opening by ETU Brute, scenes from Cyrano de Bergerac, Hedda Gabler and Guards! Guards! went places their writers never planned. There was also a preview of I’m Gonna Marry You Tobey Maguire."],
     "facts": { "With": "English Theatre Utrecht", "Opener": "ETU Brute", "Scripted": "Alisa, Artem, Astrid, Candido, Eef, Grace", "Unscripted": "Dolf, Dylan, Greg, Lea, Lucía, Stacey, Vassilis" },
     "credit": "Jonatan",
@@ -45,10 +55,14 @@
     ]
   },
   "standup-november-2026": {
+    "title": "English stand-up in Amsterdam, 14 Nov 2026 | Pivot",
+    "description": "The third Pivot x Tunnel stand-up comedy night, in English, at The Tunnel & Co. in Amsterdam on 14 November 2026. See which shows are coming up next.",
     "about": ["The third Pivot x Tunnel stand-up night. Comedy comes in threes, so this was the one to catch."],
     "instagram": ["https://www.instagram.com/pivot_comedy/p/DfjmLVHkRUA/"]
   },
   "mediocre-joy-november-2026": {
+    "title": "Mediocre Joy: musical improv at Boom Chicago, 2026 | Pivot",
+    "description": "A sold-out hour of musical improv in Amsterdam: Mediocre Joy made up songs on the spot at Boom Chicago, all about Leslie Presley. See photos and cast.",
     "about": ["A full hour of Mediocre Joy, our own musical improv group. They make up songs on the spot, and you end up singing along.", "This one was all about Leslie Presley, and it sold out."],
     "facts": { "On stage": "Astrid, Dolf, Dylan, Karo, Lea, Manon, Mike" },
     "instagram": ["https://www.instagram.com/p/DgOECHykSi6/", "https://www.instagram.com/pivot_comedy/p/DfSXD09RmEY/"],
@@ -66,15 +80,21 @@
     ]
   },
   "some-kind-of-game-show-october-2026": {
+    "title": "Some Kind of Game Show: comedy in Amsterdam, Ep. 2 | Pivot",
+    "description": "Episode 2 of Some Kind of Game Show, a comedy game show at The Tunnel & Co. in Amsterdam on 29 October 2026, with host Rushali and comedy officer Debbie.",
     "about": ["The second episode of a game show. Some kind of game show, anyway."],
     "facts": { "Host": "Rushali", "Comedy officer": "Debbie" },
     "instagram": ["https://www.instagram.com/ilahsur/p/Dd6XAV9IEGx/"]
   },
   "open-mic-october-2026": {
+    "title": "Stand-up open mic in Amsterdam, 14 Oct 2026 | Pivot",
+    "description": "Pivot’s October stand-up open mic at The Tunnel & Co. in Amsterdam, with regulars and first-timers trying new jokes in English. Want a spot? Apply here.",
     "about": ["New jokes, regulars and first-timers, all on one microphone."],
     "apply": "open-mic"
   },
   "comedy-night-october-2026": {
+    "title": "English stand-up in Amsterdam, 10 Oct 2026 | Pivot",
+    "description": "Photos from our second stand-up comedy night at The Tunnel & Co. in Amsterdam, where comedians came from far and wide to do a set. Hosted by Rushali.",
     "about": ["Our second night of stand-up at The Tunnel & Co. Comedians came from far and wide to do a set, and Rushali kept the evening together as host."],
     "facts": { "Host": "Rushali" },
     "credit": "@bogdandobrin", "creditUrl": "https://www.instagram.com/bogdandobrin/",
@@ -90,6 +110,8 @@
     ]
   },
   "improv-sham-october-2026": {
+    "title": "Improv show and jam in Amsterdam, 3 Oct 2026 | Pivot",
+    "description": "The first Improv SH+AM at The Tunnel & Co. in Amsterdam: short games from At Once, made-up songs from Mediocre Joy, then an open improv jam. See photos.",
     "about": ["The first ever Improv SH+AM: half show, half jam.", "At Once started the night with seven performers, five short games and one rehearsal. Mediocre Joy followed with made-up songs about Jesus’s other mom, talking candles and taxidermy. Then the stage was open, and the audience took over."],
     "facts": { "Line-up": "At Once, Mediocre Joy and you" },
     "credit": "@dooner.jpg", "creditUrl": "https://www.instagram.com/dooner.jpg/",
@@ -105,6 +127,8 @@
     "apply": "sham"
   },
   "good-damage-september-2026": {
+    "title": "Good Damage: comedy in Amsterdam, 25 Sep 2026 | Pivot",
+    "description": "Anam and Igor brought their work-in-progress comedy show Good Damage to The Tunnel & Co. in Amsterdam: two misfits, life’s cruel jokes, better ones. Photos.",
     "about": ["Anam and Igor brought their work-in-progress show to Amsterdam: two misfits turning life’s cruel jokes into better ones."],
     "facts": { "On stage": "Anam and Igor" },
     "credit": "@bogdandobrin", "creditUrl": "https://www.instagram.com/bogdandobrin/",
@@ -118,6 +142,8 @@
     ]
   },
   "side-quest-september-2026": {
+    "title": "Side Quest: D&D improv show in Amsterdam, 2026 | Pivot",
+    "description": "Improv meets D&D at Boom Chicago in Amsterdam: six adventurers, one dungeon master and an audience that rolled the dice. See photos and cast.",
     "about": ["Improv meets D&D. Six adventurers, one dungeon master, and an audience that rolled the dice.", "Couches got claimed, wild magic exploded and a great many D20s flew across the stage."],
     "facts": { "Adventurers": "Astrid, Dylan, Luca, Mike, Pranav, Sophie", "Dungeon master": "Dolf" },
     "credit": "@the_trigger_happy_cameramen and friends in the audience", "creditUrl": "https://www.instagram.com/the_trigger_happy_cameramen/",
@@ -130,6 +156,8 @@
     ]
   },
   "standup-september-2026": {
+    "title": "English stand-up in Amsterdam, 5 Sep 2026 | Pivot",
+    "description": "Photos from our first stand-up comedy night at The Tunnel & Co. in Amsterdam. It sold out, the room was packed, and we decided to do it again.",
     "about": ["Our very first stand-up night at The Tunnel & Co. It sold out, the room was packed, and we decided to do it again."],
     "credit": "@bogdandobrin", "creditUrl": "https://www.instagram.com/bogdandobrin/",
     "creditName": "Bogdan Dobrin", "creditSite": "https://bogdandobrin.com/",
@@ -144,6 +172,8 @@
     ]
   },
   "chaotic-cupid-cabaret-july-2026": {
+    "title": "Chaotic Cupid Cabaret at OT301 Amsterdam, 2026 | Pivot",
+    "description": "A sold-out comedy and variety night about dating gone wrong: the first Chaotic Cupid Cabaret, with Pivot performers, at OT301 in Amsterdam. See photos.",
     "about": ["A comedy and variety night about dating gone wrong, and the first show by Chaotic Cupid Cabaret. A bunch of Pivot people joined them on stage in the Ventilator Cinema at OT301, and it sold out.", "There were love experts you could almost trust, a stormy barber romance, Berlin waiters who spat in the drinks and one very sexy water gun."],
     "facts": { "Made with": "Chaotic Cupid Cabaret" },
     "credit": "@21s_lightspot", "creditUrl": "https://www.instagram.com/21s_lightspot/",

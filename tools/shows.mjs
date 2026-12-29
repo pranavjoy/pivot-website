@@ -154,8 +154,8 @@ function showPage(s, c, { newer, older }, x) {
     organizer: ORG,
   };
   return page({
-    title: `${s.title}, ${date(s.start, DAY)} at ${s.venue} | Pivot`,
-    desc: `${date(s.start, DAY)}, ${[s.venue, s.city].filter(Boolean).join(', ')}. ${c.about[0]}`,
+    title: c.title || `${s.title}, ${date(s.start, DAY)} at ${s.venue} | Pivot`,
+    desc: c.description || `${date(s.start, DAY)}, ${[s.venue, s.city].filter(Boolean).join(', ')}. ${c.about[0]}`,
     path, image: photos[0]?.[0] || s.poster,
     ld: [event, crumbs(['Past shows', '/shows'], [s.title, path])],
     main: `<section class="past"><div class="in">
