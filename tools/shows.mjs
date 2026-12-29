@@ -3,6 +3,7 @@
  *   /shows/<name>  one page per past show (content/shows.json)
  *   /shows         the list of them
  *   /open-mic, /improv-jam  the recurring shows (content/pages.json)
+ *   /tickets       the next show, to sell tickets (content/tickets.json)
  * A show gets a page when its entry in public/shows.json has a "page" and
  * content/shows.json has the text and photos under that name.
  * Run `npm run shows`. A test fails if you forget. See AGENTS.md.
@@ -41,6 +42,7 @@ function shell() {
   return {
     head: between('<style>', '</style>').replaceAll('url(fonts/', 'url(/fonts/'),
     logo: s.match(/<symbol id="f-logo"[\s\S]*?<\/symbol>/)[0],
+    face: name => s.match(new RegExp(`<symbol id="f-${name}"[\\s\\S]*?</symbol>`))[0],
     nav: between('<style>\n.nav{', '</header>').replaceAll('<a class="logo" href="#top" aria-label="Pivot, back to top"', '<a class="logo" href="/" aria-label="Pivot, home"').replaceAll('<a href="#', '<a href="/#'),
     foot: s.match(/footer\{[\s\S]*?footer \.logo\{.*?\}/)[0],
     wa: s.match(/https:\/\/chat\.whatsapp\.com\/[^"]+/)[0],
@@ -115,6 +117,7 @@ ${main}
 </main>
 <footer class="dark"><div class="in">
   <a href="/">Back to Pivot</a>
+  <a href="/tickets">Tickets</a>
   <a href="/open-mic">Open mic</a>
   <a href="/improv-jam">Improv jam</a>
   <a href="/shows">Past shows</a>
@@ -245,6 +248,155 @@ ${photoSection('What it looks like', photos, creditOf(c))}<section class="qa"><d
   }, x);
 }
 
+const CROWD = ['laughcry', 'love', 'scream', 'groucho'];
+const TICKETS_CSS = `.sale{background:var(--yellow);padding-block:clamp(32px,5vw,64px) clamp(64px,8vw,110px);overflow:clip}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+#soon{font-size:clamp(1.8rem,4vw,3rem);line-height:1;padding-bottom:18px}
+.crowd{display:flex;gap:clamp(2px,1.2vw,16px);padding-right:clamp(0px,2vw,30px)}
+.crowd svg{width:clamp(56px,8vw,96px);height:clamp(56px,8vw,96px);overflow:visible;margin-bottom:-16px}
+.crowd svg:nth-child(even){translate:0 10px}
+#on-sale{position:relative;scroll-margin-top:170px}
+.tix{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) clamp(220px,23vw,290px);min-height:clamp(380px,40vw,500px);background:var(--white);border:3px solid var(--ink);border-radius:10px}
+.tix>img{width:auto;height:clamp(380px,40vw,500px);max-width:32vw;object-fit:cover;object-position:top;border-right:3px solid var(--ink);border-radius:6px 0 0 6px;background:var(--paper)}
+.tix .info{padding:clamp(20px,2.6vw,34px);align-self:center}
+.tix h1{font:italic 900 clamp(2.5rem,5.6vw,5rem)/.92 Lato,sans-serif;text-wrap:balance}
+.tix .blurb{font-size:1.2rem;margin-top:12px;max-width:30em}
+.tix dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 16px;margin-top:16px}
+.tix dt{font-weight:700}.tix dd{margin:0}
+.stub{position:relative;display:grid;align-content:center;justify-items:center;text-align:center;gap:4px;padding:24px 20px;background:var(--lime);border-left:3px dashed var(--ink);border-radius:0 6px 6px 0}
+.stub{line-height:1}.stub .num{font:italic 900 clamp(5rem,9vw,7.5rem)/.85 Lato,sans-serif}.stub .wd{font-weight:700;font-size:1.25rem}
+.stub .btn{width:100%;margin-top:12px;padding-inline:.6em}
+/* The bites out of the ticket, where the stub tears off. */
+.stub::before,.stub::after{content:"";position:absolute;left:-16px;width:29px;height:29px;border:3px solid var(--ink);border-radius:50%;background:var(--yellow)}
+.stub::before{top:-17px;clip-path:inset(14px 0 0)}
+.stub::after{bottom:-17px;clip-path:inset(0 0 14px)}
+.sale .msg{min-height:clamp(380px,40vw,500px);font-size:1.25rem;background:var(--white);border:3px solid var(--ink);border-radius:10px;padding:28px}
+.sale .msg h1{font:italic 900 clamp(2.5rem,5.6vw,5rem)/.95 Lato,sans-serif;margin-bottom:.3em}
+.proof{background:var(--ink);color:var(--white);padding-block:clamp(56px,8vw,100px)}
+.proof p{font-size:1.25rem;margin-top:14px;max-width:34em;text-wrap:balance}
+.proof ul{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proof li{position:relative;border:7px solid var(--white)}
+.proof li:nth-child(odd){rotate:-1deg}.proof li:nth-child(even){rotate:1deg}
+.proof img{width:100%;height:clamp(210px,25vw,330px);object-fit:cover}
+.proof span{position:absolute;left:-10px;bottom:12px;background:var(--yellow);color:var(--ink);font-size:1.5rem;padding:5px 12px 6px;rotate:-2deg}
+.later{list-style:none;padding:0;margin-top:30px;border-top:3px solid var(--ink)}
+.later li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:16px 0;border-bottom:3px solid var(--ink)}
+.later b{font:italic 900 1.5rem/1.1 Lato,sans-serif}.later span{flex:1 1 14em}.later a{font-weight:700;padding:10px 0}
+.bar{display:none}
+@media (max-width:900px){
+  .tix{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);min-height:0}
+  .tix>img{width:100%;height:100%;max-width:none;object-fit:contain;object-position:center;background:var(--ink);border-radius:6px 0 0}
+  .tix .info{padding:16px;align-self:center}.tix h1{font-size:clamp(2rem,8.6vw,3.6rem)}.tix .blurb{font-size:1rem;margin-top:8px}.tix dl{margin-top:10px;gap:2px 10px;font-size:1rem}
+  .stub{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:0 .35em;padding:18px 16px 16px;border-left:0;border-top:3px dashed var(--ink);border-radius:0 0 6px 6px}
+  .stub .num,.stub .wd{font:italic 900 1.55rem/1 Lato,sans-serif}.stub .btn{margin-top:12px;min-height:58px;font-size:1.2rem}
+  .stub::before,.stub::after{top:-16px;bottom:auto}
+  .stub::before{left:-17px;clip-path:inset(0 0 0 14px)}
+  .stub::after{left:auto;right:-17px;clip-path:inset(0 14px 0 0)}
+  .crowd svg{margin-bottom:-12px}
+}
+@media (max-width:760px){
+  .sale{padding-top:18px}
+  #soon{white-space:nowrap;font-size:clamp(1.2rem,6vw,1.8rem);padding-bottom:12px}.crowd svg{width:clamp(30px,10vw,52px);height:clamp(30px,10vw,52px);margin-bottom:-9px}.crowd svg:last-child{display:none}
+  .tix{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .tix>img{width:calc(100% - 16px);height:auto;margin:16px 0 0 16px;border:3px solid var(--ink);border-radius:0}
+  .tix .info{display:contents}.tix .info>div{padding:16px 16px 0;align-self:center}.tix dl{grid-column:1/-1;margin:0;padding:16px}
+  .proof ul{grid-template-columns:1fr;gap:24px}.proof img{height:56vw}
+  .bar{display:block;position:fixed;inset:auto 0 0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--yellow);border-top:3px solid var(--ink);translate:0 110%;visibility:hidden;transition:translate .2s,visibility .2s}
+  .bar.on{translate:0 0;visibility:visible}.bar .btn{width:100%}
+  footer{padding-bottom:110px}
+}`;
+
+// Puts the next show from /api/shows on the ticket, and the ones after it further down.
+const TICKETS = `<script>
+{
+const $ = id => document.getElementById(id), box = $('on-sale'), bar = $('bar');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (d, o) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', ...o }).format(new Date(d));
+const STREET = ${JSON.stringify(STREET)};
+const timed = s => String(s.start).includes('T');
+const ends = s => Date.parse(s.end) || Date.parse(s.start) + (timed(s) ? 3 : 24) * 36e5;
+const link = u => /^https?:\\/\\//.test(u || '') ? u : '';
+const day = d => Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date(d)));
+const soon = s => {
+  const n = Math.round((day(s.start) - day(Date.now())) / 864e5);
+  return n < 1 ? 'Next show: today!' : n === 1 ? 'Next show: tomorrow!' : 'Next show: in ' + n + ' days';
+};
+const label = s => s.free ? 'Get a free ticket' : 'Get tickets';
+const src = p => /^https?:/.test(p) ? p : '/' + p;
+const when = s => fmt(s.start, { weekday: 'short', day: 'numeric', month: 'long' });
+const buyable = s => link(s.url) && !s.soldOut;
+// The address, linked to Google Maps in a new tab.
+function where(s) {
+  const text = [s.venue, STREET[s.venue], s.city].filter(Boolean).join(', ');
+  return s.venue ? '<a href="' + esc('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(text)) + '" target="_blank" rel="noopener">' + esc(text) + '</a>' : esc(text);
+}
+function ticket(s) {
+  const rows = [['Time', timed(s) && fmt(s.start, { hour: '2-digit', minute: '2-digit' })], ['Where', where(s)], ['With', esc(s.with)], ['Opening Act', esc(s.opener)]];
+  return '<article class="tix">' + (s.poster ? '<img src="' + esc(src(s.poster)) + '" alt="Poster for ' + esc(s.title) + '">' : '<span></span>')
+    + '<div class="info"><div><h1>' + esc(s.title) + '</h1>' + (s.blurb ? '<p class="blurb">' + esc(s.blurb) + '</p>' : '') + '</div>'
+    + '<dl>' + rows.filter(r => r[1]).map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl></div>'
+    + '<div class="stub"><p class="wd">' + fmt(s.start, { weekday: 'long' }) + '</p><p class="num">' + fmt(s.start, { day: 'numeric' }) + '</p><p class="wd">' + fmt(s.start, { month: 'long' }) + '</p>'
+    + (buyable(s) ? '<a class="btn" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + label(s) + '</a>'
+      : '<span class="btn light">' + (s.soldOut ? 'Sold out' : 'Not on sale yet') + '</span>') + '</div></article>';
+}
+const load = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); });
+load('/api/shows').catch(() => load('/shows.json')).then(({ shows }) => {
+  const up = shows.filter(s => ends(s) > Date.now()).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  if (!up.length) return $('msg').textContent = 'Nothing on sale right now. New dates go to the WhatsApp community first.';
+  const s = up.find(buyable) || up[0];     // the next one you can still get into
+  $('soon').textContent = soon(s);
+  box.innerHTML = ticket(s);
+  $('later').innerHTML = up.filter(o => o !== s).slice(0, 4).map(o => '<li><b>' + esc(o.title) + '</b><span>' + when(o) + (o.venue ? ', ' + esc(o.venue) : '') + '</span>'
+    + (buyable(o) ? '<a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + label(o) + '<span class="vh"> for ' + esc(o.title) + '</span></a>' : o.soldOut ? 'Sold out' : '') + '</li>').join('');
+  $('later').hidden = $('up-next').hidden = !$('later').children.length;
+  // On a phone, keep the button in reach once the ticket has scrolled away.
+  if (!buyable(s)) return;
+  const a = bar.firstElementChild;
+  a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = label(s) + ' for ' + s.title;
+  new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting)).observe(box);
+}).catch(() => {
+  $('msg').innerHTML = 'The show didn’t load. Reload the page, or check <a href="https://www.instagram.com/pivot_comedy/">our Instagram</a> for dates.';
+});
+}
+</script>
+`;
+function ticketsPage(c, x) {
+  const html = page({
+    title: c.title, desc: c.description, path: '/tickets', image: 'og-image.png', script: TICKETS,
+    ld: [crumbs(['Tickets', '/tickets'])],
+    main: `<style>
+${TICKETS_CSS}
+</style>
+<section class="sale"><div class="in">
+  <div class="top"><p class="hand" id="soon">Coming up</p>
+  <div class="crowd" aria-hidden="true">${CROWD.map(f => `<svg><use href="#f-${f}"/></svg>`).join('')}</div></div>
+  <div id="on-sale"><div class="msg"><h1>${esc(c.h1)}</h1><p id="msg">One second, getting the date…</p></div></div>
+  <noscript><p>Turn on JavaScript to see the list, or find our shows on <a href="https://pivotjam.eventbrite.com">Eventbrite</a>.</p></noscript>
+</div></section>
+<section class="proof dark"><div class="in">
+  <h2>${esc(c.photosTitle)}</h2>
+  <p>${esc(c.photosNote)}</p>
+  <ul>${c.photos.map(([f, alt, name]) => `<li>${img(f, alt, true)}<span class="hand">${esc(name)}</span></li>`).join('\n    ')}</ul>
+</div></section>
+<section class="qa"><div class="in">
+  <h2>Good to know</h2>
+  <div>${c.questions.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n  ')}</div>
+</div></section>
+<section class="next"><div class="in">
+  <h2>${esc(c.joinTitle)} <span id="up-next" hidden>${esc(c.laterTitle)}</span></h2>
+  <ul class="later" id="later" hidden></ul>
+  <p style="font-size:1.25rem;margin-top:14px">${esc(c.join)}</p>
+  <div class="go"><a class="btn light" href="${esc(x.wa)}">Join the community</a></div>
+</div></section>
+<div class="bar" id="bar"><a class="btn" href="#on-sale">Get tickets</a></div>`,
+  }, { ...x, logo: x.logo + CROWD.map(x.face).join('') });
+  // The one button in the menu sells tickets here, instead of the community.
+  return html.replace(/<a class="btn" href="[^"]*">Join the community<\/a>\n<\/div><\/header>/, '<a class="btn" href="#on-sale">Get tickets</a>\n</div></header>')
+    // Links to other sites open in a new tab, so this page stays open.
+    .replace(/<a (?=[^>]*href="https?:)(?![^>]*target=)/g, '<a target="_blank" rel="noopener" ');
+}
+
 /** Everything this tool writes: { 'public/…': contents }. */
 export function build() {
   const content = JSON.parse(read('content/shows.json')), pages = JSON.parse(read('content/pages.json'));
@@ -259,7 +411,8 @@ export function build() {
   });
   out['public/shows.html'] = listPage(shows, x);
   for (const [name, c] of Object.entries(pages)) out[`public/${name}.html`] = recurringPage(name, c, shows, x);
-  const paths = ['/', ...Object.keys(pages).map(n => '/' + n), '/shows', '/apply', '/privacy', ...shows.map(s => '/shows/' + s.page)];
+  out['public/tickets.html'] = ticketsPage(JSON.parse(read('content/tickets.json')), x);
+  const paths = ['/', '/tickets', ...Object.keys(pages).map(n => '/' + n), '/shows', '/apply', '/privacy', ...shows.map(s => '/shows/' + s.page)];
   out['public/sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
