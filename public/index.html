@@ -58,6 +58,33 @@ h3{font:italic 900 1.5rem/1.1 Lato,sans-serif}
 .skip:focus{top:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+/* Scroll motion. Everything hangs off .mo, which the script adds unless the visitor
+   prefers reduced motion. Without it the page is simply still. */
+.mo .pin{height:calc(var(--hero) + var(--run));--run:95svh}
+.mo .hero{position:sticky;top:var(--stick,67px)}
+.mo .hero::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:var(--paper-in,0);background:linear-gradient(90deg,transparent 0 5vw,#e0468f 5vw calc(5vw + 2px),transparent 0),repeating-linear-gradient(to top,#f75ca6 0 2px,transparent 2px 48px),var(--paper)}
+/* The shows start rising while the mouth is still opening, so the paper begins lower down. */
+.mo .shows{border-top:0;position:relative;margin-top:calc(var(--lap)*-1);background:none;--lap:40svh}
+.mo .shows::before{content:"";position:absolute;inset:var(--lap) 0 30px;z-index:-1;background:linear-gradient(90deg,transparent 0 5vw,#e0468f 5vw calc(5vw + 2px),transparent 0),repeating-linear-gradient(transparent 0 46px,#f75ca6 46px 48px),var(--paper)}
+.mo .shows{isolation:isolate}
+.mo .gulping .f{z-index:3;pointer-events:none}
+#drop{display:none}.gulping #drop{display:block}
+.mo .logo use{transform-origin:1301px 367px;transform:rotate(var(--roll,0deg))}
+.mo .burst svg{transform:rotate(var(--roll,0deg))}
+.mo .strip li{transform:translateX(calc(var(--in,0)*(var(--i) + 1)*70px)) rotate(calc(var(--in,0)*(var(--i) + 1)*3deg))}
+.toss .w{display:inline-block;white-space:nowrap}
+.toss .l{display:inline-block;position:relative}
+.offset.toss::after{content:none}
+.offset .l::after{content:attr(data-t);position:absolute;inset:0;translate:-.05em -.035em;color:transparent;-webkit-text-stroke:.022em var(--pink)}
+.mo .make,.mo .contact{--c:clamp(36px,8vw,110px);margin-top:calc(var(--c)*-1);padding-top:calc(var(--gap) + var(--c));scroll-margin-top:calc(var(--c)*-1);position:relative;border-radius:50% 50% 0 0/calc(var(--c)*var(--bend,0)) calc(var(--c)*var(--bend,0)) 0 0}
+.mo .list .done strong{text-decoration:none}
+.mo .list .done i{font-style:normal;background:linear-gradient(var(--pink),var(--pink)) 0 56%/calc(var(--d,1)*100%) 3px no-repeat}
+.mo .list .done .box::after{clip-path:inset(-6px calc(100% - var(--d,1)*110%) -6px -6px)}
+.mo .list .pen{z-index:1}
+.mo .contact .in>div:first-child{overflow:visible}
+@media (max-width:760px){.mo .pin{--run:75svh}.mo .shows{--lap:26svh}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -128,9 +155,10 @@ h3{font:italic 900 1.5rem/1.1 Lato,sans-serif}
   .cta{width:100%}.cta .btn{width:100%;max-width:360px}
 }
 </style>
+<div class="pin" id="pin">
 <section class="hero" id="hero" aria-label="Pivot Collective">
   <div class="in">
-    <h1 class="word"><svg viewBox="0 0 1772 600" aria-hidden="true"><path fill="#fff" d="M1631 551C1601 544 1585 529 1578 501C1574 489 1574 497 1575 356C1576 266 1576 263 1574 261C1573 259 1572 259 1549 259C1522 260 1521 260 1521 253C1521 245 1524 242 1535 239C1538 238 1547 235 1554 232C1577 222 1577 222 1578 216C1579 214 1578 191 1578 163C1577 108 1577 111 1584 108C1596 104 1622 93 1628 89C1635 84 1639 84 1643 88L1646 91L1645 109C1643 129 1639 200 1639 213C1639 220 1639 221 1641 222C1644 223 1700 223 1722 222C1741 221 1742 222 1737 242C1734 258 1739 256 1686 257C1654 257 1640 258 1639 259C1636 261 1635 460 1638 474C1641 488 1648 499 1657 503C1672 511 1698 510 1718 502C1727 498 1729 498 1733 504C1737 509 1736 510 1724 520C1718 525 1711 530 1710 532C1704 538 1693 546 1687 548C1674 553 1646 554 1631 551zM869 551C862 550 861 549 858 542C858 539 856 536 856 534C854 531 849 517 848 514C847 513 846 511 846 510C845 507 839 492 835 482C833 477 830 471 829 468C825 459 824 457 819 446C815 436 810 423 807 418C807 417 804 411 802 406C800 400 796 392 795 388C791 381 787 370 781 356C779 352 777 347 776 346C776 344 773 338 771 333C764 317 759 303 755 294C748 280 747 278 746 275C746 274 745 271 744 269C743 267 742 265 742 265C742 264 739 259 736 252C727 232 722 228 704 226C688 224 687 223 688 212C689 205 690 205 708 206C728 207 821 207 840 206C858 205 859 205 860 214C861 224 857 226 838 226C819 226 808 231 807 240C807 245 811 262 816 274C823 293 824 296 826 301C827 304 830 310 832 315C834 320 837 326 837 328C837 329 838 332 839 334C840 335 843 343 846 350C849 357 851 364 852 366C853 367 855 372 857 378C859 384 862 391 863 393C864 395 866 400 867 403C869 409 874 420 877 427C878 429 879 431 879 432C879 432 880 436 882 439C883 443 886 448 887 452C889 456 891 460 892 462C893 465 895 469 896 472C900 480 903 480 905 472C905 471 910 460 915 448C920 436 926 423 928 418C930 414 932 410 932 409C933 407 940 389 947 372C949 368 951 361 952 359C953 357 955 352 956 349C957 346 959 342 960 340C960 339 962 334 964 329C966 324 969 318 970 314C972 311 973 308 973 307C973 307 974 303 976 300C985 276 994 247 993 239C992 230 986 228 961 226C943 224 942 224 942 214C942 206 942 205 962 206C987 207 1043 207 1061 206C1080 205 1081 205 1082 214C1082 222 1081 224 1067 226C1046 231 1044 232 1028 265C1009 303 996 330 986 352C983 359 978 369 975 375C967 392 961 406 953 424C949 434 945 444 944 447C942 450 939 458 936 465C933 472 929 483 926 489C923 495 921 500 921 500C921 501 917 509 913 520C909 530 905 540 904 543C902 552 894 554 869 551zM212 547C186 546 123 545 75 546C24 547 28 548 29 536C29 524 29 525 48 524C88 522 94 519 98 496C100 486 100 97 98 83C95 60 90 57 57 55C29 53 27 53 28 40C29 30 28 31 71 32C117 33 181 33 252 32C330 30 355 34 384 49C397 56 412 68 417 74C427 90 430 94 432 100C434 103 436 108 436 110C437 111 438 116 439 120C449 158 434 213 405 244C361 290 302 311 239 301C221 299 221 299 218 290C213 274 214 272 231 275C291 287 341 263 358 216C359 213 361 209 361 206C370 183 369 146 359 120C338 65 267 43 183 67C173 70 173 68 172 99C171 133 171 452 172 481C174 518 179 522 221 524C243 525 242 524 242 536C243 548 242 549 212 547zM478 543C475 533 479 527 488 527C513 527 527 523 530 516C538 497 540 267 532 253C529 247 519 245 492 245C477 245 475 244 475 236C475 226 477 225 488 224C500 223 530 217 548 212C553 211 561 209 565 208C569 207 577 204 583 202C601 196 603 198 601 219C597 276 598 487 603 509C606 523 609 524 638 526C657 528 658 528 658 538C658 548 660 547 617 546C582 545 533 545 495 547L479 547L478 543zM556 116C530 111 515 81 528 57C541 32 575 27 595 48C621 76 594 125 556 116zM1187 101C1184 97 1184 70 1187 67C1189 65 1191 65 1298 65C1407 65 1412 65 1414 68C1416 71 1415 98 1413 101C1411 104 1189 104 1187 101z"/><g id="slot"><use href="#f-logo" x="1106" y="172" width="390" height="391"/></g></svg><span class="vh">Pivot, English-language comedy collective in Amsterdam</span></h1>
+    <h1 class="word"><svg viewBox="0 0 1772 600" aria-hidden="true"><path fill="#fff" d="M1631 551C1601 544 1585 529 1578 501C1574 489 1574 497 1575 356C1576 266 1576 263 1574 261C1573 259 1572 259 1549 259C1522 260 1521 260 1521 253C1521 245 1524 242 1535 239C1538 238 1547 235 1554 232C1577 222 1577 222 1578 216C1579 214 1578 191 1578 163C1577 108 1577 111 1584 108C1596 104 1622 93 1628 89C1635 84 1639 84 1643 88L1646 91L1645 109C1643 129 1639 200 1639 213C1639 220 1639 221 1641 222C1644 223 1700 223 1722 222C1741 221 1742 222 1737 242C1734 258 1739 256 1686 257C1654 257 1640 258 1639 259C1636 261 1635 460 1638 474C1641 488 1648 499 1657 503C1672 511 1698 510 1718 502C1727 498 1729 498 1733 504C1737 509 1736 510 1724 520C1718 525 1711 530 1710 532C1704 538 1693 546 1687 548C1674 553 1646 554 1631 551zM869 551C862 550 861 549 858 542C858 539 856 536 856 534C854 531 849 517 848 514C847 513 846 511 846 510C845 507 839 492 835 482C833 477 830 471 829 468C825 459 824 457 819 446C815 436 810 423 807 418C807 417 804 411 802 406C800 400 796 392 795 388C791 381 787 370 781 356C779 352 777 347 776 346C776 344 773 338 771 333C764 317 759 303 755 294C748 280 747 278 746 275C746 274 745 271 744 269C743 267 742 265 742 265C742 264 739 259 736 252C727 232 722 228 704 226C688 224 687 223 688 212C689 205 690 205 708 206C728 207 821 207 840 206C858 205 859 205 860 214C861 224 857 226 838 226C819 226 808 231 807 240C807 245 811 262 816 274C823 293 824 296 826 301C827 304 830 310 832 315C834 320 837 326 837 328C837 329 838 332 839 334C840 335 843 343 846 350C849 357 851 364 852 366C853 367 855 372 857 378C859 384 862 391 863 393C864 395 866 400 867 403C869 409 874 420 877 427C878 429 879 431 879 432C879 432 880 436 882 439C883 443 886 448 887 452C889 456 891 460 892 462C893 465 895 469 896 472C900 480 903 480 905 472C905 471 910 460 915 448C920 436 926 423 928 418C930 414 932 410 932 409C933 407 940 389 947 372C949 368 951 361 952 359C953 357 955 352 956 349C957 346 959 342 960 340C960 339 962 334 964 329C966 324 969 318 970 314C972 311 973 308 973 307C973 307 974 303 976 300C985 276 994 247 993 239C992 230 986 228 961 226C943 224 942 224 942 214C942 206 942 205 962 206C987 207 1043 207 1061 206C1080 205 1081 205 1082 214C1082 222 1081 224 1067 226C1046 231 1044 232 1028 265C1009 303 996 330 986 352C983 359 978 369 975 375C967 392 961 406 953 424C949 434 945 444 944 447C942 450 939 458 936 465C933 472 929 483 926 489C923 495 921 500 921 500C921 501 917 509 913 520C909 530 905 540 904 543C902 552 894 554 869 551zM212 547C186 546 123 545 75 546C24 547 28 548 29 536C29 524 29 525 48 524C88 522 94 519 98 496C100 486 100 97 98 83C95 60 90 57 57 55C29 53 27 53 28 40C29 30 28 31 71 32C117 33 181 33 252 32C330 30 355 34 384 49C397 56 412 68 417 74C427 90 430 94 432 100C434 103 436 108 436 110C437 111 438 116 439 120C449 158 434 213 405 244C361 290 302 311 239 301C221 299 221 299 218 290C213 274 214 272 231 275C291 287 341 263 358 216C359 213 361 209 361 206C370 183 369 146 359 120C338 65 267 43 183 67C173 70 173 68 172 99C171 133 171 452 172 481C174 518 179 522 221 524C243 525 242 524 242 536C243 548 242 549 212 547zM478 543C475 533 479 527 488 527C513 527 527 523 530 516C538 497 540 267 532 253C529 247 519 245 492 245C477 245 475 244 475 236C475 226 477 225 488 224C500 223 530 217 548 212C553 211 561 209 565 208C569 207 577 204 583 202C601 196 603 198 601 219C597 276 598 487 603 509C606 523 609 524 638 526C657 528 658 528 658 538C658 548 660 547 617 546C582 545 533 545 495 547L479 547L478 543zM556 116C530 111 515 81 528 57C541 32 575 27 595 48C621 76 594 125 556 116zM1187 101C1184 97 1184 70 1187 67C1189 65 1191 65 1298 65C1407 65 1412 65 1414 68C1416 71 1415 98 1413 101C1411 104 1189 104 1187 101z"/><g id="zoom"><g id="slot"><use href="#f-logo" x="1106" y="172" width="390" height="391"/><path id="drop" fill="var(--paper)" stroke="var(--ink)" stroke-width="10" stroke-linejoin="round" d="M1298 393C1310 404 1332 442 1332 465 1332 487 1316 492 1299 492 1281 492 1274 480 1274 463 1274 439 1289 408 1298 393Z"/></g></g></svg><span class="vh">Pivot, English-language comedy collective in Amsterdam</span></h1>
     <div id="who" class="hand" aria-live="polite">Poke a face. Which one are you?</div>
     <p>We’re a comedy collective in Amsterdam for improvisers, stand-ups and people who’d rather just watch. It all starts in one free WhatsApp community.</p>
     <div class="cta">
@@ -139,6 +167,7 @@ h3{font:italic 900 1.5rem/1.1 Lato,sans-serif}
     </div>
   </div>
 </section>
+</div>
 
 <style>
 .shows{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 0 5vw,#e0468f 5vw calc(5vw + 2px),transparent 0),repeating-linear-gradient(transparent 0 46px,#f75ca6 46px 48px);padding-block:var(--gap) 0;border-top:3px solid var(--ink)}
@@ -462,8 +491,10 @@ const FACES = [
   ['sad', 'Missed the last show.', 96, 92, 88, -6, 76, 'b20'],
 ];
 const slot = $('slot').firstElementChild;
-let picked = false;
+let picked = false, face = 'logo', gulping = false;
 function wear(name) {
+  face = name;
+  if (gulping) return; // the ō is busy screaming; it changes back at the top
   slot.setAttribute('href', '#f-' + name);
   const g = $('slot'); g.classList.remove('pop'); g.getBoundingClientRect(); g.classList.add('pop');
 }
@@ -586,9 +617,9 @@ function show(list) {
     if (n) $('next-' + id).innerHTML = `Next one: ${when(n)}.${link(n.url) ? ` <a href="${esc(n.url)}">Get tickets</a>` : ''}`;
   }
   $('missed').hidden = !past.length;
-  $('past').innerHTML = past.map(s => {
+  $('past').innerHTML = past.map((s, i) => {
     const inside = `<img src="${esc(s.poster)}" alt="" loading="lazy"><b>${esc(s.title)}</b><span>${fmt(s.start, { day: 'numeric', month: 'short' })}, ${esc(s.venue)}</span>`;
-    return `<li>${recap(s) ? `<a href="${esc(recap(s))}">${inside}</a>` : inside}</li>`;
+    return `<li style="--i:${Math.min(i, 6)}">${recap(s) ? `<a href="${esc(recap(s))}">${inside}</a>` : inside}</li>`;
   }).join('');
   for (const s of up) {
     const ld = document.createElement('script'); ld.type = 'application/ld+json';
@@ -675,6 +706,153 @@ const io = new IntersectionObserver(es => {
   $('bar').classList.toggle('on', !seen.size);
 });
 [$('hero'), $('join'), $('contact')].forEach(el => io.observe(el));
+
+/* ---------- scroll motion ----------
+   Every effect is a number from 0 to 1 that follows the scrollbar, forwards and back.
+   track(el, a, b, fn): 0 when el's top is at a × screen height, 1 when it reaches b. */
+if (!calm) {
+  const root = document.documentElement, pin = $('pin'), hero = $('hero'), word = hero.querySelector('.word svg');
+  const clamp = n => Math.min(1, Math.max(0, n)), part = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = p => 1 - (1 - p) ** 3, mix = (a, b, p) => a + (b - a) * p;
+  const wild = i => Math.sin(i * 12.9898 + 4) * 43758.5453 % 1; // steady "random", -1 to 1
+  const topOf = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+  const tracks = [];
+  const track = (el, a, b, fn) => tracks.push({ el, a, b, fn, now: -1 });
+  let vh = 0, vw = 0, end = 0, stick = 0, mouth, goal, zoom, bits = [];
+  root.classList.add('mo');
+
+  /* The ō screams, swallows the hero, and its mouth becomes the shows page. */
+  const swallow = [...hero.querySelectorAll('.f'), $('who'), ...hero.querySelectorAll('.in > p, .cta')];
+  function gulp(p) {
+    const on = p > .004;
+    if (on !== gulping) {
+      gulping = on; hero.classList.toggle('gulping', on);
+      on ? slot.setAttribute('href', '#f-scream') : wear(face);
+    }
+    const drift = ease(part(p, .3, .8)), dx = (goal.x - mouth.x) * drift, dy = (goal.y - mouth.y) * drift;
+    const k = mix(1, 1.7, ease(part(p, 0, .3))) * (zoom / 1.7) ** part(p, .38, .94);
+    const shake = Math.sin(p * 90) * 5 * part(p, 0, .1) * (1 - part(p, .4, .55));
+    $('zoom').setAttribute('transform', on ? `translate(${1301 + dx / mouth.s} ${446 + dy / mouth.s}) rotate(${shake}) scale(${k}) translate(-1301 -446)` : '');
+    bits.forEach(({ el, x, y, late }, i) => {
+      const t = part(p, late, late + .3) ** 2;
+      el.style.transform = t ? `translate(${(mouth.x + dx - x) * t}px,${(mouth.y + dy - y) * t}px) rotate(${t * (i % 2 ? 300 : -300) * (el.matches('.f') ? 1 : .08)}deg) scale(${1 - t})` : '';
+    });
+    hero.style.setProperty('--paper-in', part(p, .92, .99));
+  }
+  // Tabbing back up into a swallowed hero brings it back.
+  hero.addEventListener('focusin', () => { if (gulping) scrollTo({ top: 0, behavior: 'instant' }); });
+
+  /* Headings arrive as a jumble of letters and pull themselves together. */
+  document.querySelectorAll('.shows h2, .again .big, .missed h3, .make h2, .faq h2, .contact h2, .join h2').forEach(h => {
+    const text = h.textContent;
+    h.classList.add('toss');
+    h.innerHTML = `<span class="vh">${esc(text)}</span><span aria-hidden="true">${text.split(' ').map(w => `<span class="w">${[...w].map(c => `<span class="l" data-t="${esc(c)}">${esc(c)}</span>`).join('')}</span>`).join(' ')}</span>`;
+    const ls = [...h.querySelectorAll('.l')];
+    track(h, 1, .55, p => ls.forEach((l, i) => {
+      const q = 1 - ease(part(p, i / ls.length * .5, i / ls.length * .5 + .5));
+      l.style.transform = q ? `translate(${wild(i) * q * .5}em,${(.5 + wild(i + 40)) * q * .9}em) rotate(${wild(i + 80) * q * 75}deg)` : '';
+    }));
+  });
+
+  /* Two cards slide in from the wings. */
+  document.querySelectorAll('.reg').forEach((el, i) => track(el, 1, .5, p => {
+    const q = 1 - ease(p), side = i ? 1 : -1;
+    el.style.transform = q ? `translate(${side * q * 45}%,${q * 60}px) rotate(${side * q * 16}deg)` : '';
+  }));
+  track($('missed'), .9, .4, p => $('past').style.setProperty('--in', 1 - ease(p)));
+
+  /* The photos start as one messy pile and get dealt out. On a phone they come in one by one. */
+  const pics = document.querySelector('.pics'), figs = [...pics.children];
+  const phone = () => vw <= 760;
+  track(pics, .95, .3, p => { if (!phone()) figs.forEach((f, i) => {
+    const q = 1 - ease(part(p, .12 + i * .07, .65 + i * .07));
+    const x = pics.offsetWidth / 2 - (f.offsetLeft - pics.offsetLeft) - f.offsetWidth / 2, y = pics.offsetHeight * .3 - (f.offsetTop - pics.offsetTop) - f.offsetHeight / 2;
+    f.style.transform = q ? `translate(${x * q}px,${y * q}px) rotate(${wild(i + 7) * q * 24}deg) scale(${1 - q * .15})` : '';
+  }); });
+  figs.forEach((f, i) => track(f, 1, .6, p => {
+    const q = 1 - ease(p);
+    if (phone()) f.style.transform = q ? `translateX(${(i % 2 ? 1 : -1) * q * 50}%) rotate(${(i % 2 ? 1 : -1) * q * 14}deg)` : '';
+  }));
+  document.querySelectorAll('.pics .stick').forEach(el => track(el.parentNode, .75, .3, p => { el.style.transform = `rotate(${(1 - ease(p)) * -280}deg) scale(${ease(p)})`; }));
+  const mark = document.querySelector('.what .mark use');
+  mark.style.transformOrigin = '1301px 365px';
+  track(mark.closest('h2'), 1, .4, p => { mark.style.transform = `rotate(${(1 - ease(p)) * 360}deg)`; });
+
+  /* Coloured sections rise as a hill and flatten out. */
+  for (const id of ['make', 'contact']) track($(id), 1, .3, p => $(id).style.setProperty('--bend', 1 - p));
+
+  /* The to-do list ticks itself off, with the pencil following along. */
+  const list = document.querySelector('.list'), pen = list.querySelector('.pen'), jobs = [...list.querySelectorAll('li')];
+  list.querySelectorAll('.done strong').forEach(s => { s.innerHTML = `<i>${s.innerHTML}</i>`; });
+  track(list, .7, .1, p => {
+    const at = p * 4;
+    jobs.forEach((li, i) => li.style.setProperty('--d', part(at, i + .15, i + .9)));
+    const busy = p > 0 && p < 1;
+    const go = phone() ? 0 : ease(part(p, 0, .1));
+    pen.style.transform = `translate(${go * 44}px,${go * 60 + (go && p * (jobs[4].offsetTop - 20))}px) rotate(${busy ? Math.sin(p * 110) * 9 : 0}deg)`;
+  });
+
+  /* Faces roll in next to the questions, beside the form, and do a wave at the end. */
+  document.querySelectorAll('.faq details').forEach(d => {
+    const faces = d.querySelectorAll('summary svg');
+    track(d, 1, .7, p => faces.forEach(f => { const q = 1 - ease(p); f.style.transform = q ? `translateX(${q * -260}px) rotate(${q * -400}deg)` : ''; }));
+  });
+  track($('mood'), 1, .55, p => { const q = 1 - ease(p); $('mood').style.transform = q ? `translateX(${q * -320}px) rotate(${q * -360}deg)` : ''; });
+  const row = document.querySelector('.row');
+  track(row, 1, .3, p => [...row.children].forEach((f, i) => {
+    const w = Math.sin(Math.PI * part(p, .1 + i * .08, .5 + i * .08));
+    f.style.transform = w ? `translateY(${w * -70}px) rotate(${w * (i % 2 ? 25 : -25)}deg) scale(${1 + w * .2})` : '';
+  }));
+
+  function measure() {
+    vh = root.clientHeight; vw = root.clientWidth; end = root.scrollHeight - vh;
+    const nav = document.querySelector('.nav').offsetHeight, h = hero.offsetHeight;
+    stick = Math.min(nav, vh - h); // a hero taller than the screen sticks by its bottom edge
+    pin.style.setProperty('--hero', h + 'px'); hero.style.setProperty('--stick', stick + 'px');
+    const box = el => { let x = 0, y = 0, e = el; for (; e && e !== hero; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+    const w = box(word.parentNode), s = w.w / 1772;
+    mouth = { x: w.x + 1301 * s, y: w.y + 446 * s, s };
+    goal = { x: vw / 2, y: (Math.max(nav, stick) + vh) / 2 - stick };
+    zoom = Math.hypot(vw, vh) / 2 / (19 * s);
+    bits = swallow.map(el => {
+      const b = box(el), f = el.matches('.f');
+      // .f is centred on its spot by the translate property, which offsets don't include
+      const x = f ? b.x : b.x + b.w / 2, y = f ? b.y + (phone() ? b.h / 2 : 0) : b.y + b.h / 2;
+      return { el, x, y, far: Math.hypot(x - mouth.x, y - mouth.y) };
+    });
+    const most = Math.max(...bits.map(b => b.far));
+    bits.forEach(b => { b.late = .03 + b.far / most * .17; });
+    for (const t of tracks) {
+      const y = topOf(t.el);
+      t.from = y - t.a * vh; t.to = Math.min(y - t.b * vh, end); t.from = Math.min(t.from, t.to - 1);
+    }
+    wake();
+  }
+  tracks.push({ el: pin, now: -1, a: 0, b: 0, fn: gulp, hero: true });
+
+  const rollers = [document.querySelector('.nav .logo'), $('up')]; // not the root: that restyles the whole page
+  let raf = 0, roll = null;
+  function frame() {
+    raf = 0;
+    const y = scrollY; let busy = false;
+    for (const t of tracks) {
+      const want = t.hero ? clamp(y / Math.max(1, pin.offsetHeight - hero.offsetHeight + topOf(pin) - stick)) : clamp((y - t.from) / (t.to - t.from));
+      if (t.now === want && !t.dirty) continue;
+      // Trail the scrollbar a little, so mouse wheels don't look jerky.
+      t.now = t.now < 0 || Math.abs(want - t.now) < .002 ? want : mix(t.now, want, .22);
+      t.dirty = false; t.fn(t.now);
+      if (t.now !== want) busy = true;
+    }
+    if (roll !== y) { roll = y; for (const el of rollers) el.style.setProperty('--roll', y * .12 + 'deg'); }
+    if (busy) wake();
+  }
+  function wake() { raf ||= requestAnimationFrame(frame); }
+  const again = () => { tracks.forEach(t => { t.dirty = true; }); measure(); };
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', again);
+  new ResizeObserver(again).observe(document.body); // shows arriving, questions opening
+  again();
+}
 }
 </script>
 </body>

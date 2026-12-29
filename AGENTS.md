@@ -278,6 +278,12 @@ failures return 502, both as `{"error": "…"}` — never a silent empty gallery
   cream or white use `--pink-ink`. Text on yellow, lime and paper pink is ink.
 - **WhatsApp is the goal**: every screen has one join button in view. The phone
   bar hides while the hero, contact form or join section is showing.
+- **Scroll motion** (home page only) is the last block of the inline script. Each
+  effect is a `track(el, a, b, fn)` whose 0 to 1 progress follows the scrollbar both
+  ways. Styles hang off `html.mo`, which is not set under reduced motion, so the page
+  must look finished without it. Effects set `transform`; the resting tilt of an
+  element stays in `rotate`/`translate`. Position tracked elements with offsets, not
+  `getBoundingClientRect`, which would include the effect itself.
 - **Asset paths** on the home page are relative, so it can be previewed anywhere.
 
 ## Verifying changes
