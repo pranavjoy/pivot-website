@@ -1,0 +1,20 @@
+{
+  "title": "Tickets for our next comedy show in Amsterdam | Pivot",
+  "description": "Get tickets for Pivot’s next comedy show in Amsterdam, in English. See what’s on, when and where, book your seat, or find a later night of improv or stand-up.",
+  "h1": "Our next show",
+  "photosTitle": "This could be your evening",
+  "photosNote": "The first Off Script sold out. So did Mediocre Joy’s hour at Boom Chicago.",
+  "photos": [
+    ["img/photos/off-script.jpg", "Two performers mid-scene, one yelling with an arm flung out, the other holding a script", "Off Script"],
+    ["img/photos/stand-up.jpg", "A comedian grinning into the microphone against a purple backdrop", "Stand-up"],
+    ["img/photos/mediocre-joy.jpg", "Two performers side by side on stage, both gesturing with their hands", "Mediocre Joy"]
+  ],
+  "questions": [
+    ["Is it in English?", "Yes, all our shows are."],
+    ["What does it cost?", "Every show has its own ticket price, and some nights are free. The ticket page tells you."],
+    ["If it’s free, do I still need a ticket?", "Please claim one, so we know how many people to expect."],
+    ["Where do I go?", "Mostly to The Tunnel & Co., Bilderdijkstraat 186 in Amsterdam. We play other venues too, so check your ticket before you cycle off."]
+  ],
+  "joinTitle": "Can’t make it?",
+  "join": "New dates go to our free WhatsApp community first."
+}

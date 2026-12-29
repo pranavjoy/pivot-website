@@ -33,7 +33,7 @@ test('every page has its own title and description, one h1, valid structured dat
   const seen = new Map();
   for (const f of pages) {
     const html = read('public/' + f);
-    assert.equal(html.match(/<h1\b/g)?.length, 1, `${f}: h1`);
+    assert.equal(html.replace(/<script[\s\S]*?<\/script>/g, '').match(/<h1\b/g)?.length, 1, `${f}: h1`);
     for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(json);
     for (const [, path] of html.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)) assert.ok(paths.has(path), `${f}: ${path}`);
     if (/name="robots" content="noindex"/.test(html)) continue;
