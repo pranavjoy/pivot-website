@@ -144,7 +144,8 @@ the photos are on Instagram:
 
 1. Put the photos in `public/img/shows/<folder>/` as JPEG, about 1000 px wide.
 2. Add the text to `content/shows.json` under a name like `off-script-january-2027`:
-   `about` (paragraphs), and optionally `facts`, `photos` (`[file, description]`),
+   `about` (paragraphs), and optionally `title` and `description` (for search results
+   and link previews; aim for 60 and 155 characters), `facts`, `photos` (`[file, description]`),
    `credit`, `creditUrl`, `creditName` and `creditSite` (photographer's own website), `instagram`, `apply`.
 3. Add `"page": "off-script-january-2027"` to the show in `public/shows.json`.
    An Eventbrite show needs an entry there with its `eventbriteId`, `title`,
