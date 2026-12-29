@@ -1,6 +1,6 @@
 # Written by tools/headers.mjs. Don't edit by hand.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-fVDJ1Fc/qGGfcXb19Og/FOh0BQ2QvstJEiyBndgVQIo=' 'sha256-dNdlBplWR5bDZDI+YCKolkPPL27/gS/a7SNuPT2Lg0A=' 'sha256-fNesdlytV6tu4ITV7kZ1emeDWmg41Ye72koBiToienE=' 'sha256-anbtI00ZRSF71XNd8A+lVykEAmVO1UFvZ9Vaj4ZMA5U=' 'sha256-hmh2PUpRkma3Ia/u2Y2g/rj/dC66kiVcFYGN/J88+cU=' 'sha256-/d8EYHGg/I/L8eKDt/2FqZYd3rtpqkRUPbbikBIz3u4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-fVDJ1Fc/qGGfcXb19Og/FOh0BQ2QvstJEiyBndgVQIo=' 'sha256-dNdlBplWR5bDZDI+YCKolkPPL27/gS/a7SNuPT2Lg0A=' 'sha256-fNesdlytV6tu4ITV7kZ1emeDWmg41Ye72koBiToienE=' 'sha256-anbtI00ZRSF71XNd8A+lVykEAmVO1UFvZ9Vaj4ZMA5U=' 'sha256-hmh2PUpRkma3Ia/u2Y2g/rj/dC66kiVcFYGN/J88+cU=' 'sha256-Qcv9TcZ4GDkKrHkKWswN5OLO8bMljAmZme6tZqb2RQc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
