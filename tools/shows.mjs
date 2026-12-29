@@ -263,11 +263,6 @@ const TICKETS_CSS = `.sale{background:var(--yellow);padding-block:clamp(32px,5vw
 .tix .blurb{font-size:1.2rem;margin-top:12px;max-width:30em}
 .tix dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 16px;margin-top:16px}
 .tix dt{font-weight:700}.tix dd{margin:0}
-.sign{display:block;width:fit-content;margin-top:20px;text-decoration:none}
-.plates{display:flex;gap:6px;rotate:-1.5deg;transition:rotate .15s}.sign:hover .plates{rotate:1deg}
-.plates>span{display:grid;align-content:center;text-align:center;background:#17408B;color:var(--white);font-weight:700;font-size:1.3rem;line-height:1.1;padding:9px 13px;border-radius:5px;box-shadow:inset 0 0 0 2px #17408B,inset 0 0 0 4px var(--white)}
-.plates small{font-size:.8rem;font-weight:400;margin-top:2px}
-.sign .hand{display:block;font-size:1.3rem;margin-top:8px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .stub{position:relative;display:grid;align-content:center;justify-items:center;text-align:center;gap:4px;padding:24px 20px;background:var(--lime);border-left:3px dashed var(--ink);border-radius:0 6px 6px 0}
 .stub{line-height:1}.stub .num{font:italic 900 clamp(5rem,9vw,7.5rem)/.85 Lato,sans-serif}.stub .wd{font-weight:700;font-size:1.25rem}
 .stub .btn{width:100%;margin-top:12px;padding-inline:.6em}
@@ -304,7 +299,7 @@ const TICKETS_CSS = `.sale{background:var(--yellow);padding-block:clamp(32px,5vw
   #soon{white-space:nowrap;font-size:clamp(1.2rem,6vw,1.8rem);padding-bottom:12px}.crowd svg{width:clamp(30px,10vw,52px);height:clamp(30px,10vw,52px);margin-bottom:-9px}.crowd svg:last-child{display:none}
   .tix{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
   .tix>img{width:calc(100% - 16px);height:auto;margin:16px 0 0 16px;border:3px solid var(--ink);border-radius:0}
-  .tix .info{display:contents}.tix .info>div{padding:16px 16px 0;align-self:center}.tix dl{grid-column:1/-1;margin:0;padding:16px 16px 0}.sign{grid-column:1/-1;margin:16px 16px 20px}
+  .tix .info{display:contents}.tix .info>div{padding:16px 16px 0;align-self:center}.tix dl{grid-column:1/-1;margin:0;padding:16px}
   .proof ul{grid-template-columns:1fr;gap:24px}.proof img{height:56vw}
   .bar{display:block;position:fixed;inset:auto 0 0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--yellow);border-top:3px solid var(--ink);translate:0 110%;visibility:hidden;transition:translate .2s,visibility .2s}
   .bar.on{translate:0 0;visibility:visible}.bar .btn{width:100%}
@@ -330,19 +325,16 @@ const label = s => s.free ? 'Get a free ticket' : 'Get tickets';
 const src = p => /^https?:/.test(p) ? p : '/' + p;
 const when = s => fmt(s.start, { weekday: 'short', day: 'numeric', month: 'long' });
 const buyable = s => link(s.url) && !s.soldOut;
-// The address as an Amsterdam street sign, with the house number on its own plate.
-function sign(s) {
-  if (!s.venue) return '';
-  const street = STREET[s.venue] || s.venue, [, name, no] = street.match(/^(.*\\D) (\\d\\S*)$/) || [0, street];
-  const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([s.venue, STREET[s.venue], s.city].filter(Boolean).join(', '));
-  return '<a class="sign" href="' + esc(maps) + '" target="_blank" rel="noopener"><span class="plates"><span>' + esc(name) + (s.city ? '<small>' + esc(s.city) + '</small>' : '') + '</span>' + (no ? ' <span>' + esc(no) + '</span>' : '') + '</span>'
-    + '<span class="hand">Find it on Google Maps</span></a>';
+// The address, linked to Google Maps in a new tab.
+function where(s) {
+  const text = [s.venue, STREET[s.venue], s.city].filter(Boolean).join(', ');
+  return s.venue ? '<a href="' + esc('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(text)) + '" target="_blank" rel="noopener">' + esc(text) + '</a>' : esc(text);
 }
 function ticket(s) {
-  const rows = [['Time', timed(s) && fmt(s.start, { hour: '2-digit', minute: '2-digit' })], ['Where', s.venue || s.city], ['With', s.with], ['Opening Act', s.opener]];
+  const rows = [['Time', timed(s) && fmt(s.start, { hour: '2-digit', minute: '2-digit' })], ['Where', where(s)], ['With', esc(s.with)], ['Opening Act', esc(s.opener)]];
   return '<article class="tix">' + (s.poster ? '<img src="' + esc(src(s.poster)) + '" alt="Poster for ' + esc(s.title) + '">' : '<span></span>')
     + '<div class="info"><div><h1>' + esc(s.title) + '</h1>' + (s.blurb ? '<p class="blurb">' + esc(s.blurb) + '</p>' : '') + '</div>'
-    + '<dl>' + rows.filter(r => r[1]).map(r => '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>' + sign(s) + '</div>'
+    + '<dl>' + rows.filter(r => r[1]).map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl></div>'
     + '<div class="stub"><p class="wd">' + fmt(s.start, { weekday: 'long' }) + '</p><p class="num">' + fmt(s.start, { day: 'numeric' }) + '</p><p class="wd">' + fmt(s.start, { month: 'long' }) + '</p>'
     + (buyable(s) ? '<a class="btn" href="' + esc(s.url) + '">' + label(s) + '</a>'
       : '<span class="btn light">' + (s.soldOut ? 'Sold out' : 'Not on sale yet') + '</span>') + '</div></article>';
