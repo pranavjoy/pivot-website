@@ -21,4 +21,6 @@ test('API responses, errors and the 404 page carry security headers', async () =
     assert.ok(r.headers.get('strict-transport-security'));
   }
   assert.match((await get('/api/form')).headers.get('content-security-policy'), /default-src 'none'/);
+  assert.equal((await get('/api/form')).headers.get('x-robots-tag'), 'noindex');
+  assert.equal((await get('/nope')).headers.get('x-robots-tag'), null);
 });

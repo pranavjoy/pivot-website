@@ -153,6 +153,10 @@ export async function listAll(client, { endpoint, bucket, prefix }) {
 
 export async function handleGallery({ request, env, waitUntil }) {
   const missing = REQUIRED.filter(k => !env[k]);
+  // Not set up at all is a choice, not a fault: an empty gallery, so crawlers don't log a server error.
+  if (missing.length === REQUIRED.length) {
+    return json({ generatedAt: new Date().toISOString(), showCount: 0, photoCount: 0, shows: [] }, 200, 'no-store');
+  }
   if (missing.length) {
     return json({ error: `gallery is not configured: missing ${missing.join(', ')}` }, 500, 'no-store');
   }
