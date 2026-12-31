@@ -208,11 +208,19 @@ describe('handleGallery', () => {
     return { status: res.status, cc: res.headers.get('cache-control'), body: await res.json() };
   };
 
-  test('missing configuration names every absent key and is not cached', async () => {
+  test('no configuration at all is an empty gallery, not cached', async () => {
     const r = await call({});
+    assert.equal(r.status, 200);
+    assert.equal(r.body.photoCount, 0);
+    assert.deepEqual(r.body.shows, []);
+    assert.equal(r.cc, 'no-store');
+  });
+
+  test('partial configuration names every absent key and is not cached', async () => {
+    const r = await call({ S3_ENDPOINT: FULL.S3_ENDPOINT });
     assert.equal(r.status, 500);
     assert.equal(r.body.error,
-      'gallery is not configured: missing S3_ENDPOINT, S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY');
+      'gallery is not configured: missing S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY');
     assert.equal(r.cc, 'no-store');
   });
 

@@ -8,7 +8,12 @@ const BASE = {
   'x-frame-options': 'DENY',
   'referrer-policy': 'strict-origin-when-cross-origin',
 };
-const API = { 'content-security-policy': "default-src 'none'; frame-ancestors 'none'" };
+const API = {
+  'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+  // Keeps the JSON out of search results. Don't block /api/ in robots.txt instead:
+  // Google needs /api/shows to see the shows on the home page and /tickets.
+  'x-robots-tag': 'noindex',
+};
 
 export function secure(res, { api = false } = {}) {
   const out = new Response(res.body, res);       // cached and asset responses are immutable

@@ -223,9 +223,9 @@ npx wrangler secret list
 
 Each prompts for the value on stdin, so nothing lands in your shell history.
 The Worker name comes from `wrangler.jsonc`, so no `--name` flag is needed. If
-any are missing, `/api/gallery` returns
-`{"error": "gallery is not configured: missing …"}` with a 500 rather than a
-silently empty gallery.
+none of the four required ones (endpoint, bucket and both keys) are set,
+`/api/gallery` returns an empty gallery. If only some are, it returns
+`{"error": "gallery is not configured: missing …"}` with a 500.
 
 The listing credential only ever calls `ListObjectsV2`, never `GetObject` —
 browsers fetch images straight from `PUBLIC_BASE_URL`. Scope the key to
@@ -276,7 +276,7 @@ image-resizing CDN; the `/api/gallery` response shape won't need to change.
 ```
 
 Cached at the edge for `s-maxage=3600` with `stale-while-revalidate`, so new
-uploads appear within an hour. Misconfiguration returns 500 and upstream
+uploads appear within an hour. A partial configuration returns 500 and upstream
 failures return 502, both as `{"error": "…"}` — never a silent empty gallery.
 
 ## Conventions worth preserving
